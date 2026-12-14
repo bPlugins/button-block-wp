@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Button Block
  * Description: Implement multi-functional button
- * Version: 1.2.10
+ * Version: 1.3.0
  * Author: bPlugins
  * Author URI: https://bplugins.com/
  * License: GPLv3
@@ -20,7 +20,7 @@ if ( function_exists( 'btnb_fs' ) ) {
 	// It never deactivates Pro or hands its basename to Pro's Freemius.
 	return;
 }else{
-	define( 'BTNB_VERSION', '1.2.10' );
+	define( 'BTNB_VERSION', '1.3.0' );
 	define( 'BTNB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'BTNB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	define( 'BTNB_HAS_PRO', false );
