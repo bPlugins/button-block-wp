@@ -12,59 +12,6 @@ $primaryColor: #146EF5;
 	}
 }
 
-.bPlPanelBody {
-	.bPlNoEvent {
-		opacity: 0.8;
-		pointer-events: none;
-	}
-}
-
-// Backend Content Modal
-.btnPopupWrap {
-	.popupContent {
-		overflow: initial;
-
-		.components-modal__content {
-			padding: 0;
-			overflow: inherit;
-		}
-
-		.btnContentArea {
-			width: calc(100vw - 60px);
-			height: calc(100vh - 120px);
-
-			.btnContentBox {
-				width: 100%;
-				height: 100%;
-				display: flex;
-				overflow: hidden;
-
-				.btnContentEditor {
-					flex: 1;
-					overflow-y: auto;
-					overflow-x: hidden;
-					padding: 35px;
-
-					.popoverSlotOuter {
-						.popover-slot {
-							.components-popover {
-								position: absolute;
-							}
-						}
-					}
-				}
-
-				.btnContentSidebar {
-					width: 300px;
-					border-left: 1px solid #e0e0e0;
-					overflow-y: auto;
-					overflow-x: hidden;
-				}
-			}
-		}
-	}
-}
-
 .etfFrontShortcode {
 	position: relative;
 	display: inline-block;

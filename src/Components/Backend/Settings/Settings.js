@@ -2,9 +2,22 @@ import { __ } from '@wordpress/i18n';
 import { AlignmentToolbar, BlockControls, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, PanelRow, RangeControl, SelectControl, TabPanel, TextControl, TextareaControl, ToggleControl } from '@wordpress/components';
 
-import { BBlocksAds, BtnGroup, ColorsControl, HelpPanel, IconLibrary, InlineDetailMediaUpload, Label, ShadowControl, Typography, Notice } from '../../../../../bpl-tools/Components';
-import { BorderControl, SpaceControl } from '../../../../../bpl-tools/Components/Deprecated';
-import { AdvertiseCard, FrontShortCode, PremiumBadge, PremiumPanel } from '../../../../../bpl-tools/ProControls';
+// Import each control from its own file, never from the bpl-tools barrels: a barrel
+// drags every component (and its SCSS) into the free bundle, including Pro-only UI.
+import '../../../../../bpl-tools/Components/style.scss';
+import BBlocksAds from '../../../../../bpl-tools/Components/Utility/BBlocksAds';
+import BtnGroup from '../../../../../bpl-tools/Components/BtnGroup/BtnGroup';
+import ColorsControl from '../../../../../bpl-tools/Components/ColorsControl/ColorsControl';
+import HelpPanel from '../../../../../bpl-tools/Components/HelpPanel/HelpPanel';
+import IconLibrary from '../../../../../bpl-tools/Components/IconLibrary/IconLibrary';
+import { InlineDetailMediaUpload } from '../../../../../bpl-tools/Components/MediaControl/MediaControl';
+import Label from '../../../../../bpl-tools/Components/Label/Label';
+import Notice from '../../../../../bpl-tools/Components/Notice';
+import ShadowControl from '../../../../../bpl-tools/Components/ShadowControl/ShadowControl';
+import Typography from '../../../../../bpl-tools/Components/Typography/Typography';
+import BorderControl from '../../../../../bpl-tools/Components/Deprecated/BorderControl/BorderControl';
+import SpaceControl from '../../../../../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl';
+import FrontShortCode from '../../../../../bpl-tools/ProControls/FrontShortCode/FrontShortCode';
 import { tabController } from '../../../../../bpl-tools/utils/functions';
 import { primaryColor, secondaryColor } from '../../../../../bpl-tools/utils/data';
 
@@ -34,7 +47,7 @@ const Settings = ({ attributes, setAttributes, currentPostId }) => {
 							<TextControl value={text} onChange={val => setAttributes({ text: val })} />
 						</PanelRow>
 
-						<SelectControl className='mt20' label={__('Action:', 'button-block')} labelPosition='left' value={actionType} onChange={val => setAttributes({ actionType: val })} options={actionTypes.filter(o => o.value !== 'popup')} />
+						<SelectControl className='mt20' label={__('Action:', 'button-block')} labelPosition='left' value={actionType} onChange={val => setAttributes({ actionType: val })} options={actionTypes} />
 
 						<Label>{__('URL:', 'button-block')}</Label>
 						<TextControl value={url} onChange={val => setAttributes({ url: val })} />
@@ -50,7 +63,7 @@ const Settings = ({ attributes, setAttributes, currentPostId }) => {
 						</>}
 
 						<Notice status='premium' isIcon={true}>
-							{__('Unlock popup action, security settings (password, email, role-based protection), custom link relation, referrer policy, and custom download file name with Premium version.', 'button-block')}
+							{__('Available in Pro: popup action, password, email and login protection, custom link relation, referrer policy, custom download file name, icon position, tooltip position and device visibility.', 'button-block')} <a href={pricingUrl} target='_blank' rel='noopener noreferrer'>{__('See Pro', 'button-block')}</a>
 						</Notice>
 					</PanelBody>
 
@@ -65,10 +78,6 @@ const Settings = ({ attributes, setAttributes, currentPostId }) => {
 						<Label>{__('Tooltip Text:', 'button-block')}</Label>
 						<TextControl value={tooltip} onChange={val => setAttributes({ tooltip: val })} />
 						<small>{__('If you want to add tooltip on button, type text rather then leave empty.', 'button-block')}</small>
-
-						<Notice status='premium' isIcon={true}>
-							{__('Unlock icon position, tooltip position, and device-specific visibility settings with Premium version.', 'button-block')}
-						</Notice>
 					</PanelBody>
 
 
@@ -141,11 +150,6 @@ const Settings = ({ attributes, setAttributes, currentPostId }) => {
 				</>}
 
 
-				{'popup' === tab.name && <PanelBody className='bPlPanelBody' title={<>{__('Popup Options', 'button-block')}<PremiumBadge /></>}>
-					<PremiumPanel title={__('Popup Options', 'button-block')} description={__('Enable dynamic popup content: show image, audio, video, custom blocks, documents, and iframes on button click.', 'button-block')} pricingUrl={pricingUrl} />
-				</PanelBody>}
-
-
 				{'style' === tab.name && <>
 					<PanelBody className='bPlPanelBody' title={__('Button', 'button-block')}>
 						<Typography value={typography} onChange={val => setAttributes({ typography: val })} defaults={{ fontSize: { desktop: 18, tablet: 17, mobile: 16 }, textDecoration: 'none' }} />
@@ -162,8 +166,6 @@ const Settings = ({ attributes, setAttributes, currentPostId }) => {
 					</PanelBody>
 				</>}
 			</>}</TabPanel>
-
-			<AdvertiseCard planLink={pricingUrl} />
 		</InspectorControls>
 
 		<BlockControls>

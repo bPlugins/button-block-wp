@@ -20,7 +20,9 @@ module.exports = {
 		wpApiSettings: 'readonly',
 		DataTable: 'readonly',
 		btnpipecheck: 'readonly',
-		btnpricingurl: 'readonly'
+		btnpricingurl: 'readonly',
+		btnbgooglefonts: 'readonly',
+		btnbgooglefontsurl: 'readonly'
 	},
 	parserOptions: {
 		ecmaFeatures: {

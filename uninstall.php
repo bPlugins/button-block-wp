@@ -13,14 +13,31 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$btnbOptions		= get_option( 'btn_options', [] );
-$btnbIsDeleteData	= isset( $btnbOptions['delete_data_on_uninstall'] ) ? $btnbOptions['delete_data_on_uninstall'] : false;
+// Everything the plugin stores is in btnbOptions. Earlier versions kept the uninstall choice in btn_options.
+$btnbOptions = get_option( 'btnbOptions', false );
+if ( is_array( $btnbOptions ) ) {
+	$btnbIsDeleteData = ! empty( $btnbOptions['deleteDataOnUninstall'] );
+} else {
+	$btnbLegacyOptions = get_option( 'btn_options', [] );
+	$btnbIsDeleteData = is_array( $btnbLegacyOptions ) && ! empty( $btnbLegacyOptions['delete_data_on_uninstall'] );
+}
 
 if ( ! $btnbIsDeleteData ) {
 	return;
 }
 
-// 1. Delete all 'button-block' custom post type posts and their meta/revisions.
+// Button Block Pro uses the same posts and options: keep the data while it is installed. Both editions share the text domain.
+if ( ! function_exists( 'get_plugins' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+}
+$btnbThisPlugin = plugin_basename( __DIR__ . '/index.php' );
+foreach ( get_plugins() as $btnbPluginFile => $btnbPluginData ) {
+	if ( $btnbPluginFile !== $btnbThisPlugin && 'button-block' === ( $btnbPluginData['TextDomain'] ?? '' ) ) {
+		return;
+	}
+}
+
+// 1. Delete all 'button-block' custom post type posts (the [btn_block] shortcode buttons) and their meta/revisions.
 $btnbPostIds = get_posts( [
 	'post_type'			=> 'button-block',
 	'posts_per_page'	=> -1,
@@ -34,13 +51,10 @@ if ( ! empty( $btnbPostIds ) ) {
 	}
 }
 
-global $wpdb;
+// The email lead table belongs to Button Block Pro; its own uninstall removes it.
 
-// 2. Drop the email lead table if it exists.
-$btnbEmailLeadTableName = $wpdb->prefix . 'btn_pro_email_lead';
-// phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-$wpdb->query( $wpdb->prepare( "DROP TABLE IF EXISTS %i", $btnbEmailLeadTableName ) );
-
-// 3. Delete plugin options.
-delete_option( 'button_block_option' );
-delete_option( 'btn_options' );
+// 2. Delete the plugin's options (btnbOptions and those of earlier versions) and transients.
+foreach ( [ 'btnbOptions', 'btn_options', 'button_block_option' ] as $btnbOption ) {
+	delete_option( $btnbOption );
+}
+delete_transient( 'button-block-activation-redirect' );

@@ -1,38 +1,15 @@
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import { gutenbergTabIcon, shortcodeTabIcon, elementorTabIcon, phpTabIcon } from './icons';
+
+// Bundled, so the dashboard loads no image from another server
+import logo from '../images/icon.png';
+import banner from '../images/banner.png';
+import thumbnail from '../images/thumbnail.png';
 
 const slug = 'button-block';
 
-export const bfcmBannerInfo = {
-	pluginName: 'Button Block',
-	slug,
-	brandName: 'BUTTON BLOCK',
-	logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`,
-	badgeText: __('Save 45%', 'button-block'),
-	heading: __('Black Friday Sale: Upgrade to Button Block Pro', 'button-block'),
-	description: __('Get 45% off on Button Block Pro this Black Friday!<br />Unlock popup triggers, password & email protection, email lead collection, and more.', 'button-block'),
-	features: [
-		__('Popup Content (Video, Audio & Docs)', 'button-block'),
-		__('Password & Email Protection', 'button-block'),
-		__('Email Lead Generation', 'button-block'),
-		__('Custom Download File Name', 'button-block')
-	],
-	ctaText: __('Unlock PRO Features →', 'button-block'),
-	ctaUrl: `https://bplugins.com/products/${slug}/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026`,
-	endDate: '2026-12-07T23:59:59Z',
-	colors: {
-		brandBg: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
-		brandBorder: '#bfdbfe',
-		brandColor: '#1d4ed8',
-		badgeBg: '#dbeafe',
-		badgeColor: '#1d4ed8',
-		buttonBg: '#2563eb',
-		buttonColor: '#ffffff'
-	}
-};
-
 export const dashboardInfo = (info) => {
-	const { version, isPremium, isBFCMDismissed = false, dismissNonce = '', adminUrl = '', startUrl = '', licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '', currentUser = null, dealEndTime = 0, dealUrl = '', dealOffText = '' } = info;
+	const { version, isPremium, adminUrl = '', startUrl = '', licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '', googleFonts = false, googleFontsNonce = '', hideAdminMenu = false, adminMenuNonce = '', currentUser = null } = info;
 
 	return {
 		name: `Button Block`,
@@ -41,35 +18,13 @@ export const dashboardInfo = (info) => {
 		slug,
 		version,
 		isPremium,
-		isBFCMDismissed,
-		dismissNonce,
-		// The end of the sale and the sale page come from PHP (BTNB\Admin\Deal), so every promotion ends together and leads to the same page
-		bfcmBanner: {
-			...bfcmBannerInfo,
-			...(dealEndTime ? { endDate: new Date(dealEndTime).toISOString() } : {}),
-			...(dealUrl ? { ctaUrl: dealUrl, ctaNewTab: false } : {}),
-			// "45%" or "up to 60%", from BTNB\Admin\Deal
-			...(dealOffText ? {
-				badgeText: sprintf(
-					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-					__('Save %s', 'button-block'),
-					dealOffText
-				),
-				description: sprintf(
-					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-					__('Get %s off on Button Block Pro this Black Friday!<br />Unlock popup triggers, password & email protection, email lead collection, and more.', 'button-block'),
-					dealOffText
-				)
-			} : {})
-		},
 		adminUrl,
 		currentUser,
 		displayOurPlugins: true,
 		media: {
-			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-			banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-			thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
-			// proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
+			logo,
+			banner,
+			thumbnail,
 			video: 'https://www.youtube.com/watch?v=7AsT69P2bMk',
 			isYoutube: true
 		},
@@ -85,8 +40,13 @@ export const dashboardInfo = (info) => {
 			public_key: 'pk_8fb5be7805414bb29e5b06c24566a'
 		},
 		licenseActiveNonce,
+		// Settings page: the saved values and the nonces of their AJAX saves
 		deleteDataOnUninstall,
 		uninstallNonce,
+		googleFonts,
+		googleFontsNonce,
+		hideAdminMenu,
+		adminMenuNonce,
 		startButton: {
 			label: __('Start Now', 'button-block'),
 			url: startUrl
@@ -118,7 +78,7 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 3,
 						title: __('Configure Button Action', 'button-block'),
-						body: __('Configure what happens when a user clicks the button. Set the link URL, choose whether it opens a popup (Pro), triggers a file download (Pro), or set custom rel attributes and referrer policies.', 'button-block')
+						body: __('Configure what happens when a user clicks the button. Set the link URL, choose whether it opens in a new tab or triggers a file download. Popups, custom rel attributes and referrer policies are available in Pro.', 'button-block')
 					},
 					{
 						num: 4,
@@ -367,7 +327,7 @@ export const demoInfo = {
 }
 
 export const pricingInfo = {
-	logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
+	logo, // Optional
 	pluginId: 13491,
 	planId: 22602,
 	licenses: [
@@ -384,77 +344,60 @@ export const pricingInfo = {
 	}
 }
 
+// Free and Pro plans for the Pricing and Feature Comparison pages, bundled so those pages request nothing (WordPress.org guidelines 7 and 9)
+export const productInfo = {
+	id: 13491,
+	plans: [
+		{
+			id: 22584,
+			name: 'free',
+			title: 'Free',
+			description: null,
+			features: [
+				{ title: 'Icon with Button Text' },
+				{ title: 'Download file on Button click' },
+				{ title: 'Make Button different sizes (Small, Medium, Large, Full Width)' },
+				{ title: 'Make button 3D with just single click' },
+				{ title: 'Lots of animation style with duration.' },
+				{ title: 'Display tooltip text on button hover' }
+			]
+		},
+		{
+			id: 22602,
+			name: 'pro',
+			title: 'Pro',
+			description: null,
+			pricing: [
+				{ licenses: 1, lifetime: 29.99 },
+				{ licenses: 3, lifetime: 79.99 },
+				{ licenses: null, lifetime: 199.99 }
+			],
+			features: [
+				{ title: 'Icon with Button Text' },
+				{ title: 'Add rel/relation attribute for the link' },
+				{ title: 'Add referrer-policy attribute' },
+				{ title: 'Download file on Button click' },
+				{ title: 'Download file name (experimental)' },
+				{ title: 'Open Popup on Button click' },
+				{ title: 'Popup Content like Image, Audio, Video, Block Content, Document ' },
+				{ title: 'Make Button different sizes (Small, Medium, Large, Full Width)' },
+				{ title: 'Make button 3D with just single click' },
+				{ title: 'Lots of animation style with duration.' },
+				{ title: 'Display tooltip text on button hover' },
+				{ title: 'Different Tooltip position' },
+				{ title: 'Hide on responsive Devices' },
+				{ title: 'Security Features: Login, Password , Email Required' },
+				{ title: 'Email Lead: Collect email leads using Email Security' }
+			]
+		}
+	]
+};
+
+
 export const settingsInfo = {
 	ajaxAction: 'btnSaveUninstallOption',
 	cleanupItems: [
-		__('All shortcode posts (button-block post type)', 'button-block'),
+		__('All shortcode buttons (button-block post type), unless Button Block Pro is still installed', 'button-block'),
 		__('Plugin settings', 'button-block')
 	]
 }
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BTNB\Admin\Deal).
-export const dealPageInfo = (info) => {
-	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-	const { media, freemius } = dashboardInfo({ version });
-	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-	return {
-		name: 'Button Block',
-		version,
-		media,
-		freemius,
-		deal: {
-			endTime,
-			discount,
-			upTo,
-			coupon,
-			label: __('Black Friday · Cyber Monday', 'button-block'),
-			licenses: pricingInfo.licenses,
-			featured: 'unlimited',
-			hero: {
-				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock popup content, password and email protection, email lead collection and more.', 'button-block')
-			},
-			spotlight: {
-				licenses: 1,
-				cycle: 'lifetime',
-				tag: __('Best Value Deal', 'button-block'),
-				items: [
-					{
-						title: __('Popup on button click', 'button-block'),
-						description: __('Images, audio, video, block content, documents or an iframe', 'button-block')
-					},
-					{
-						title: __('Password and email protection', 'button-block'),
-						description: __('Ask for a login, a password or an email first', 'button-block')
-					},
-					{
-						title: __('Email lead collection', 'button-block'),
-						description: __('Collect the emails visitors enter to unlock a button', 'button-block')
-					},
-					{
-						title: __('Custom download file name', 'button-block'),
-						description: __('Choose the name a downloaded file is saved under', 'button-block')
-					},
-					{
-						title: __('Tooltip positions', 'button-block'),
-						description: __('Place the tooltip on any side of the button', 'button-block')
-					},
-					{
-						title: __('Hide on devices', 'button-block'),
-						description: __('Show or hide the button on desktop, tablet or mobile', 'button-block')
-					}
-				]
-			},
-			pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
-			supportUrl: 'https://bplugins.com/support/',
-			dashboardUrl,
-			terms: sprintf(
-				/* translators: %s: Last day of the sale. */
-				__('Sale ends %s. Prices are in USD.', 'button-block'),
-				endDate
-			)
-		}
-	};
-};

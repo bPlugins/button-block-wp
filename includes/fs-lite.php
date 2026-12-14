@@ -13,7 +13,7 @@ if ( ! function_exists( 'btnb_fs' ) ) {
 		if ( !isset( $btnb_fs ) ) {
 			require_once BTNB_DIR_PATH . '/vendor/freemius-lite/start.php';
 
-			$disableAdminMenu = 'true' === get_option( 'button_block_option', 'false' );
+			$disableAdminMenu = \BTNB\Options::hideAdminMenu();
 
 			$btnb_fs = fs_lite_dynamic_init( [
 				'id'					=> '13491',

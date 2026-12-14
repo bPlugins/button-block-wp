@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, charlescormier, freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, multi-functional button, download button, link button, Gutenberg block
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.2.10
 Requires PHP: 7.4
 License: GPLv3 or later
@@ -160,6 +160,22 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 = 1.2.10 - 02 Dec 2026 =
 * **Improvement:** Admin dashboard, menu and notice updates.
 * **Improvement:** Fix minor issues.
+* **New:** "Load Google Fonts" setting, off by default. Nothing is loaded from Google until an administrator turns it on.
+* **Improvement:** All settings are kept in one option (btnbOptions); the older options move over once and are deleted.
+* **Improvement:** "Hide Button Block from the admin menu" moved from Settings > General to the plugin's Settings page.
+* **Improvement:** Uninstall deletes data only when "Delete data on uninstall" is on, keeps it while Button Block Pro is installed, and never removes Pro's email leads.
+* **Improvement:** The dashboard uses bundled images and plan data, and opens demos and the video in a new tab, so it loads nothing from other sites.
+* **Improvement:** The free plugin stays idle while Button Block Pro is active and never deactivates it.
+* **Improvement:** Saved buttons accept any block, and the Button Block menu no longer takes a core menu position.
+* **Improvement:** Button Block list styles load only on Button Block screens, and asset versions no longer change on every page load.
+* **Improvement:** The block editor no longer carries Pro-only styles and code.
+* **Improvement:** Font Awesome updated to 7.3.1.
+* **Security:** The [btn_block] shortcode shows only a saved button's Button block.
+* **Security:** Custom CSS is kept only for authors who may post unfiltered HTML, and style values can't load outside files.
+* **Security:** A button protected with Button Block Pro keeps its link out of the page.
+* **Improvement:** Removed the Black Friday sale page, banner and plugin-row link.
+* **Fix:** The release zip includes uninstall.php and the source code (src).
+* **Fix:** Readme: External services and Source code sections, Tested up to 7.2.
 
 = 1.2.9 - 17 Nov 2026 =
 * **Improvement:** Fix minor issues.
@@ -259,17 +275,71 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Initial Release.
 
 
+== External services ==
+
+This plugin can connect to the services below. Each one is contacted only after the action described for it; none of them is contacted when the plugin is simply installed and active.
+
+= Usage tracking (bPlugins and Freemius: api.bplugins.com and wp.freemius.com) =
+Optional and off by default. After activation the plugin shows an opt-in screen (Freemius Lite); nothing is sent if you click **Skip**. You can opt out later from the plugin's row on the Plugins screen.
+
+* **When:** Only after you click **Allow & Continue** on the opt-in screen. Your browser then sends the opt-in to wp.freemius.com, and from then on the plugin tells api.bplugins.com when it is activated, deactivated or its permissions change.
+* **Data sent:** To wp.freemius.com: your WordPress user's name and email address, the site URL, the plugin slug and version, and the WordPress environment (WordPress and PHP versions, language). To api.bplugins.com: the site URL, WordPress and PHP versions, plugin version, language, site title and an anonymous site identifier.
+* **Terms of service:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/
+* **Privacy policy:** https://bplugins.com/privacy-policy/ and https://freemius.com/privacy/
+
+= Google Fonts (fonts.googleapis.com and fonts.gstatic.com) =
+Off by default. Fonts load from Google only after an administrator turns on **Load Google Fonts** in **Button Block > Help & Demos > Settings** (or **Tools > Button Block > Settings** while the menu is hidden), and only for a button that has a font chosen in its Typography settings. While it is off, nothing is requested from Google and a chosen font shows only if your theme or the visitor's device has it.
+
+* **When:** Only while Load Google Fonts is on, when a page that shows such a button is opened, in the editor and on your site.
+* **Data sent:** The browser of the person viewing the page requests the font from Google, which receives the font name, their IP address and their browser details.
+* **Terms of service:** https://developers.google.com/fonts/terms
+* **Privacy policy:** https://policies.google.com/privacy
+
+= Freemius checkout (checkout.freemius.com) =
+Processes the purchase when you buy Button Block Pro. The buy buttons on the dashboard's **Pricing** and **Feature Comparison** pages open the checkout in a new browser tab. The plugin loads no Freemius script for this, and the plan data on these pages is bundled with the plugin.
+
+* **When:** Only when you click a buy button.
+* **Data sent:** The plan and number of sites you chose, and what you type into the checkout (such as your name, email address and payment details), which goes directly to Freemius. Your browser opens the checkout, so Freemius also receives your IP address and browser details.
+* **Terms of service:** https://freemius.com/terms/
+* **Privacy policy:** https://freemius.com/privacy/
+
+= Demo site (bblockswp.com) =
+The **Demos** page of the plugin's dashboard links to demo buttons. The page itself loads nothing from the demo site; a demo opens on the demo site in a new browser tab.
+
+* **When:** Only when you click a demo.
+* **Data sent:** Your browser opens the demo page, so the demo site receives your IP address and browser details. Nothing from your site is sent.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
+
+= YouTube (youtube.com) =
+The plugin's dashboard links to a tutorial video on YouTube. Nothing is embedded: the dashboard shows an image bundled with the plugin.
+
+* **When:** Only when you click the video, which opens it on YouTube in a new tab.
+* **Data sent:** Your browser opens the YouTube page, which receives your IP address and browser details. Nothing from your site is sent.
+* **Terms of service:** https://www.youtube.com/t/terms
+* **Privacy policy:** https://policies.google.com/privacy
+
+
+== Source code ==
+
+The compiled JavaScript and CSS in `build/` are made from the human-readable source in `src/`, which is included in the plugin.
+
+* **Repository:** https://github.com/bPlugins/button-block-wp (each release is tagged with its version number)
+* **Shared library:** https://github.com/bPlugins/bpl-tools (tag v3.0.0), placed next to the plugin folder as `bpl-tools`
+* **Build:** `npm install`, then `npm run build`, run in the plugin folder.
+
+
 == Third-Party Libraries ==
 
 This plugin bundles the following third-party JavaScript/PHP/CSS libraries.
 
-= Font Awesome 7 =
+= Font Awesome Free 7.3.1 =
 * **Source:** https://fontawesome.com/
 * **GitHub:** https://github.com/FortAwesome/Font-Awesome
 * **License:** MIT (for code), SIL OFL 1.1 (for fonts), CC BY 4.0 (for icons)
-* **Purpose:** Provides vector icons library for styling buttons.
+* **Purpose:** Provides vector icons library for styling buttons. Loaded from the plugin's own files.
 
-= AOS (Animate on Scroll) =
+= AOS (Animate on Scroll) 3.0.0-beta.6 =
 * **Source:** https://michalsnik.github.io/aos/
 * **GitHub:** https://github.com/michalsnik/aos
 * **License:** MIT – https://github.com/michalsnik/aos/blob/master/LICENSE
@@ -279,17 +349,9 @@ This plugin bundles the following third-party JavaScript/PHP/CSS libraries.
 * **Source:** [https://bplugins.com/](https://bplugins.com/)
 * **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
 * **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
-* **Purpose:** Provides an opt-in consent form for usage tracking and analytics to help improve the plugin. No data is sent before explicit user consent.
-* **External Services:** Communicates with `api.bplugins.com` (activation events) and `wp.freemius.com` (opt-in processing) only after user opt-in. See [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/) and [Freemius Privacy Policy](https://freemius.com/privacy/).
+* **Purpose:** Provides an opt-in consent form for usage tracking. No data is sent before explicit user consent; see "Usage tracking" under External services.
 
-= Freemius SDK =
-* **Source:** [https://freemius.com/](https://freemius.com/)
-* **GitHub:** [https://github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
-* **License:** GPLv3 – [https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt](https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt)
-* **Purpose:** Provides opt-in usage tracking and analytics to help improve the plugin.
-
-= bpl-tools =
-* Source / GitHub: https://github.com/bPlugins/bpl-tools
-* License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+= bpl-tools 3.0.0 =
+* **Source / GitHub:** https://github.com/bPlugins/bpl-tools
+* **License:** GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
+* **Purpose:** Shared library providing the admin dashboard components and common block editor controls. The outside services it can use are listed under External services.

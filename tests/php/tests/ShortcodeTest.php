@@ -89,4 +89,22 @@ class ShortcodeTest extends WP_UnitTestCase {
 		$this->assertCount( 1, get_posts( [ 'post_type' => 'button-block', 'post_status' => 'any', 'fields' => 'ids' ] ), 'Nothing was copied' );
 		unset( $_GET['post'], $_GET['_wpnonce'] );
 	}
+
+	/**
+	 * The shortcode shows only a saved button's Button block: never another post type's content,
+	 * and never another block saved before the button.
+	 */
+	public function test_shortcode_renders_only_the_button_block() {
+		$post = self::factory()->post->create( [ 'post_content' => '<!-- wp:paragraph --><p>CI-OTHER-POST</p><!-- /wp:paragraph -->', 'post_status' => 'publish' ] );
+		$this->assertSame( '', do_shortcode( '[btn_block id="' . $post . '"]' ), 'A post of another type renders nothing' );
+
+		$button = self::factory()->post->create( [
+			'post_type'		=> 'button-block',
+			'post_status'	=> 'publish',
+			'post_content'	=> "<!-- wp:paragraph --><p>CI-EXTRA-BLOCK</p><!-- /wp:paragraph -->\n<!-- wp:btn/button {\"text\":\"CI second block\"} /-->",
+		] );
+		$html = do_shortcode( '[btn_block id="' . $button . '"]' );
+		$this->assertStringContainsString( 'CI second block', html_entity_decode( $html, ENT_QUOTES ) );
+		$this->assertStringNotContainsString( 'CI-EXTRA-BLOCK', $html );
+	}
 }
