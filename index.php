@@ -5,7 +5,7 @@
  * Version: 1.3.0
  * Author: bPlugins
  * Author URI: https://bplugins.com/
- * License: GPLv3
+ * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: button-block
  * Requires at least: 6.5
@@ -15,10 +15,39 @@
 // ABS PATH
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-if ( function_exists( 'btnb_fs' ) ) {
-	// Button Block Pro is active and loaded first: it has every feature of this plugin, so this one stays idle.
-	// It never deactivates Pro or hands its basename to Pro's Freemius.
-	return;
+/*
+ * Button Block Pro contains everything this plugin does. While Pro is active this plugin stays idle,
+ * so the block and its settings are never loaded twice. It never deactivates Pro, or itself: the
+ * administrator decides which plugin to keep. Pro usually loads first and defines btnb_fs(); the
+ * active-plugins check covers the cases where this plugin loads first (for example when it is
+ * network-activated). The check is a function without a name, so a second copy can never clash.
+ */
+$btnb_pro_is_active = static function () {
+	$plugins = wp_get_active_and_valid_plugins();
+	if ( is_multisite() ) {
+		$plugins = array_merge( $plugins, wp_get_active_network_plugins() );
+	}
+
+	foreach ( $plugins as $plugin ) {
+		if ( 0 === strpos( plugin_basename( $plugin ), 'button-block-pro/' ) ) {
+			return true;
+		}
+	}
+
+	return false;
+};
+
+if ( function_exists( 'btnb_fs' ) || $btnb_pro_is_active() ) {
+	add_action( 'admin_notices', static function () {
+		global $pagenow;
+		if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-info"><p>%s</p></div>',
+			esc_html__( 'Button Block Pro is active, so the free Button Block plugin is paused. Pro includes everything it does, so you can deactivate the free plugin.', 'button-block' )
+		);
+	} );
 }else{
 	define( 'BTNB_VERSION', '1.3.0' );
 	define( 'BTNB_DIR_URL', plugin_dir_url( __FILE__ ) );
@@ -184,13 +213,11 @@ if ( function_exists( 'btnb_fs' ) ) {
 					id='btnDashboard'
 					data-info='<?php echo esc_attr( wp_json_encode( [
 						'version' => BTNB_VERSION,
-						'isPremium' => function_exists( 'btnb_fs' ) && btnb_fs()->can_use_premium_code(),
 						'adminUrl' => admin_url(),
 						'currentUser' => [
 							'name' => wp_get_current_user()->display_name,
 						],
 						'startUrl' => admin_url( 'post-new.php?post_type=page&title=' . rawurlencode( __( 'Button Block', 'button-block' ) ) . '&content=' . rawurlencode( '<!-- wp:btn/button /-->' ) . '&nonce=' . wp_create_nonce( 'btnCreatePage' ) ),
-						'licenseActiveNonce' => wp_create_nonce( 'bPlLicenseActivation' ),
 						// Settings page: each saved value and the nonce of its AJAX save
 						'deleteDataOnUninstall' => \BTNB\Options::deleteDataOnUninstall(),
 						'uninstallNonce' => wp_create_nonce( 'btnSaveUninstallOption' ),

@@ -88,12 +88,14 @@ class OptionsTest extends WP_Ajax_UnitTestCase {
 			$this->assertFalse( BTNB\Options::getOptions()[ $key ], "$action left $key off" );
 
 			$this->_setRole( 'administrator' );
-			$_POST['nonce'] = 'wrong';
+			$_POST['nonce']       = 'wrong';
+			$this->_last_response = '';
 			try {
 				$this->_handleAjax( $action );
 				$this->fail( "$action needs its nonce" );
-			} catch ( WPAjaxDieStopException $e ) {
-				unset( $e );
+			} catch ( WPAjaxDieException $e ) {
+				// check_ajax_referer() ends the request with -1
+				$this->assertSame( '-1', $e->getMessage(), "$action refuses a wrong nonce" );
 			}
 			$this->assertFalse( BTNB\Options::getOptions()[ $key ] );
 

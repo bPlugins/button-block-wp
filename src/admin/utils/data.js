@@ -9,7 +9,7 @@ import thumbnail from '../images/thumbnail.png';
 const slug = 'button-block';
 
 export const dashboardInfo = (info) => {
-	const { version, isPremium, adminUrl = '', startUrl = '', licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '', googleFonts = false, googleFontsNonce = '', hideAdminMenu = false, adminMenuNonce = '', currentUser = null } = info;
+	const { version, adminUrl = '', startUrl = '', deleteDataOnUninstall = false, uninstallNonce = '', googleFonts = false, googleFontsNonce = '', hideAdminMenu = false, adminMenuNonce = '', currentUser = null } = info;
 
 	return {
 		name: `Button Block`,
@@ -17,7 +17,6 @@ export const dashboardInfo = (info) => {
 		description: __('Get multi-functional buttons. The Button Block plugin comes up with many useful styling options that make you happy to build responsive, interactive, stylish buttons in a few clicks.', 'button-block'),
 		slug,
 		version,
-		isPremium,
 		adminUrl,
 		currentUser,
 		displayOurPlugins: true,
@@ -39,7 +38,6 @@ export const dashboardInfo = (info) => {
 			plan_id: 22602,
 			public_key: 'pk_8fb5be7805414bb29e5b06c24566a'
 		},
-		licenseActiveNonce,
 		// Settings page: the saved values and the nonces of their AJAX saves
 		deleteDataOnUninstall,
 		uninstallNonce,

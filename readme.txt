@@ -165,7 +165,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Improvement:** "Hide Button Block from the admin menu" moved from Settings > General to the plugin's Settings page.
 * **Improvement:** Uninstall deletes data only when "Delete data on uninstall" is on, keeps it while Button Block Pro is installed, and never removes Pro's email leads.
 * **Improvement:** The dashboard uses bundled images and plan data, and opens demos and the video in a new tab, so it loads nothing from other sites.
-* **Improvement:** The free plugin stays idle while Button Block Pro is active and never deactivates it.
+* **Improvement:** The free plugin stays idle while Button Block Pro is active, in either load order, says so on the Plugins screen, and never deactivates Pro.
 * **Improvement:** Saved buttons accept any block, and the Button Block menu no longer takes a core menu position.
 * **Improvement:** Button Block list styles load only on Button Block screens, and asset versions no longer change on every page load.
 * **Improvement:** The block editor no longer carries Pro-only styles and code.
