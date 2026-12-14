@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { gutenbergTabIcon, shortcodeTabIcon, elementorTabIcon, phpTabIcon } from './icons';
 
 const slug = 'button-block';
@@ -19,7 +19,7 @@ export const bfcmBannerInfo = {
 	],
 	ctaText: __('Unlock PRO Features →', 'button-block'),
 	ctaUrl: `https://bplugins.com/products/${slug}/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026`,
-	endDate: '2026-12-05T23:59:59',
+	endDate: '2026-12-07T23:59:59Z',
 	colors: {
 		brandBg: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
 		brandBorder: '#bfdbfe',
@@ -32,7 +32,7 @@ export const bfcmBannerInfo = {
 };
 
 export const dashboardInfo = (info) => {
-	const { version, isPremium, isBFCMDismissed = false, dismissNonce = '', adminUrl = '', startUrl = '', licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '', currentUser = null } = info;
+	const { version, isPremium, isBFCMDismissed = false, dismissNonce = '', adminUrl = '', startUrl = '', licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '', currentUser = null, dealEndTime = 0, dealUrl = '', dealOffText = '' } = info;
 
 	return {
 		name: `Button Block`,
@@ -43,7 +43,25 @@ export const dashboardInfo = (info) => {
 		isPremium,
 		isBFCMDismissed,
 		dismissNonce,
-		bfcmBanner: bfcmBannerInfo,
+		// The end of the sale and the sale page come from PHP (BTNB\Admin\Deal), so every promotion ends together and leads to the same page
+		bfcmBanner: {
+			...bfcmBannerInfo,
+			...(dealEndTime ? { endDate: new Date(dealEndTime).toISOString() } : {}),
+			...(dealUrl ? { ctaUrl: dealUrl, ctaNewTab: false } : {}),
+			// "45%" or "up to 60%", from BTNB\Admin\Deal
+			...(dealOffText ? {
+				badgeText: sprintf(
+					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+					__('Save %s', 'button-block'),
+					dealOffText
+				),
+				description: sprintf(
+					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+					__('Get %s off on Button Block Pro this Black Friday!<br />Unlock popup triggers, password & email protection, email lead collection, and more.', 'button-block'),
+					dealOffText
+				)
+			} : {})
+		},
 		adminUrl,
 		currentUser,
 		displayOurPlugins: true,
@@ -186,6 +204,14 @@ export const welcomeInfo = (adminUrl) => ({
 		]
 	},
 	changelogs: [
+		{
+			version: '1.2.10 - 02 Dec 2026',
+			type: 'update',
+			list: [
+				'<strong>Improvement:</strong> Admin dashboard, menu and notice updates.',
+				'<strong>Improvement:</strong> Fix minor issues.'
+			]
+		},
 		{
 			version: '1.2.9 - 17 Nov 2026',
 			type: 'new',
@@ -365,3 +391,70 @@ export const settingsInfo = {
 		__('Plugin settings', 'button-block')
 	]
 }
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BTNB\Admin\Deal).
+export const dealPageInfo = (info) => {
+	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+	const { media, freemius } = dashboardInfo({ version });
+	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+	return {
+		name: 'Button Block',
+		version,
+		media,
+		freemius,
+		deal: {
+			endTime,
+			discount,
+			upTo,
+			coupon,
+			label: __('Black Friday · Cyber Monday', 'button-block'),
+			licenses: pricingInfo.licenses,
+			featured: 'unlimited',
+			hero: {
+				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock popup content, password and email protection, email lead collection and more.', 'button-block')
+			},
+			spotlight: {
+				licenses: 1,
+				cycle: 'lifetime',
+				tag: __('Best Value Deal', 'button-block'),
+				items: [
+					{
+						title: __('Popup on button click', 'button-block'),
+						description: __('Images, audio, video, block content, documents or an iframe', 'button-block')
+					},
+					{
+						title: __('Password and email protection', 'button-block'),
+						description: __('Ask for a login, a password or an email first', 'button-block')
+					},
+					{
+						title: __('Email lead collection', 'button-block'),
+						description: __('Collect the emails visitors enter to unlock a button', 'button-block')
+					},
+					{
+						title: __('Custom download file name', 'button-block'),
+						description: __('Choose the name a downloaded file is saved under', 'button-block')
+					},
+					{
+						title: __('Tooltip positions', 'button-block'),
+						description: __('Place the tooltip on any side of the button', 'button-block')
+					},
+					{
+						title: __('Hide on devices', 'button-block'),
+						description: __('Show or hide the button on desktop, tablet or mobile', 'button-block')
+					}
+				]
+			},
+			pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+			supportUrl: 'https://bplugins.com/support/',
+			dashboardUrl,
+			terms: sprintf(
+				/* translators: %s: Last day of the sale. */
+				__('Sale ends %s. Prices are in USD.', 'button-block'),
+				endDate
+			)
+		}
+	};
+};
