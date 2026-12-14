@@ -93,7 +93,7 @@ class OptionsTest extends WP_Ajax_UnitTestCase {
 			try {
 				$this->_handleAjax( $action );
 				$this->fail( "$action needs its nonce" );
-			} catch ( WPAjaxDieException $e ) {
+			} catch ( WPAjaxDieStopException | WPAjaxDieContinueException $e ) {
 				// check_ajax_referer() ends the request with -1
 				$this->assertSame( '-1', $e->getMessage(), "$action refuses a wrong nonce" );
 			}
