@@ -1,0 +1,20 @@
+# Identifiers that only Pro code has. If one shows up in the free build, Pro code got bundled
+# into it (WordPress.org guideline 5: no locked features in the free plugin).
+# One Python regex per line; `#` starts a comment. Read by guidelines.py trialware.
+# Add a line whenever a new Pro feature gets a name of its own.
+
+# Security: password, email and role protection (includes/Password.php, src/Components/Frontend/SecurityModal.js)
+\bbtnVerifyPassword\b
+\bSecurityModal\b
+\buseUserRoles\b
+\bbtnUserRoles\b
+
+# Email leads: the lead table, its admin page and the AJAX handler (includes/admin/EmailLead.php, src/admin/lead.js)
+\bbtnEmailLeadRequest\b
+\bbtn_pro_email_lead\b
+\bEmailLead\b
+\bbtnLead\b
+
+# Licence: the Pro editor flag and the licence activation form's nonce (includes/LicenseActivation.php)
+\bbtnpipecheck\b
+\bbPlLicenseActivation\b
