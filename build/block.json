@@ -10,7 +10,7 @@
     "multi-functional button",
     "download button",
     "link button",
-    "popup button"
+    "icon button"
   ],
   "textdomain": "button-block",
   "attributes": {
@@ -200,14 +200,14 @@
   },
   "editorScript": [
     "file:./index.js",
-    "aos",
+    "btnb-aos",
     "wp-api",
     "wp-api-request"
   ],
   "editorStyle": [
     "file:./index.css",
-    "font-awesome-7",
-    "aos"
+    "btnb-font-awesome",
+    "btnb-aos"
   ],
   "style": "file:./view.css",
   "render": "file:./render.php",

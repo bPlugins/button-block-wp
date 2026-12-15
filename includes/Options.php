@@ -92,9 +92,8 @@ class Options {
 
 		update_option( self::OPTION, $options );
 
-		foreach ( self::LEGACY_OPTIONS as $name ) {
-			delete_option( $name );
-		}
+		// The old rows stay for now, so going back to an earlier version keeps these settings.
+		// This version reads only btnbOptions; uninstall.php deletes the old rows with the rest.
 
 		return $options;
 	}

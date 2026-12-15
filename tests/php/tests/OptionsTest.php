@@ -39,7 +39,7 @@ class OptionsTest extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
-	 * The options of earlier versions move into btnbOptions once and are deleted.
+	 * The options of earlier versions move into btnbOptions once; the old rows stay for a downgrade.
 	 */
 	public function test_legacy_options_migrate_once() {
 		delete_option( BTNB\Options::OPTION );
@@ -52,8 +52,11 @@ class OptionsTest extends WP_Ajax_UnitTestCase {
 		$this->assertTrue( $options['hideAdminMenu'] );
 		$this->assertFalse( $options['googleFonts'] );
 		$this->assertArrayNotHasKey( 'bfcmDismissed', $options, 'The ended sale banner list is not kept' );
-		$this->assertFalse( get_option( 'btn_options' ), 'btn_options is deleted' );
-		$this->assertFalse( get_option( 'button_block_option' ), 'button_block_option is deleted' );
+		$this->assertSame( 'true', get_option( 'button_block_option' ), 'button_block_option is kept for a downgrade' );
+
+		// Later reads use btnbOptions only, even when an old row changes
+		update_option( 'button_block_option', 'false' );
+		$this->assertTrue( BTNB\Options::getOptions()['hideAdminMenu'] );
 		$this->assertIsArray( get_option( BTNB\Options::OPTION ) );
 	}
 

@@ -1,5 +1,5 @@
-// Dashicon
-.dashicons {
+// Dashicons inside the button only, so other plugins' and themes' icons are left alone
+.wp-block-btn-button .dashicons {
 	font-family: dashicons !important;
 }
 

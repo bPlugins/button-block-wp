@@ -204,7 +204,7 @@ class CPT{
 	 */
 	function postRowActions( $actions, $post ){
 		if ( $this->post_type === $post->post_type ) {
-			$actions['duplicate'] = '<a href="' . esc_url( admin_url( "admin.php?action=btnDuplicatePost&_wpnonce=" . wp_create_nonce( 'btnDuplicatePost' ) . "&post={$post->ID}" ) ) . '">' . esc_html__( 'Duplicate', 'button-block' ) . '</a>';
+			$actions['duplicate'] = '<a href="' . esc_url( admin_url( "admin.php?action=btnDuplicatePost&_wpnonce=" . wp_create_nonce( 'btnDuplicatePost_' . $post->ID ) . "&post={$post->ID}" ) ) . '">' . esc_html__( 'Duplicate', 'button-block' ) . '</a>';
 		}
 
 		return $actions;
@@ -213,28 +213,31 @@ class CPT{
 	/**
 	 * Handles the post duplication admin action.
 	 *
-	 * Verifies nonce and capabilities, then creates a copy of the post and redirects to the editor.
+	 * Verifies the nonce (tied to the button) and capabilities, then creates a draft copy of a saved
+	 * button and redirects to the editor.
 	 *
 	 * @return void Redirects on success, dies on failure.
 	 */
 	function duplicatePost(){
+		$postId = isset( $_GET['post'] ) ? absint( wp_unslash( $_GET['post'] ) ) : 0;
+
 		if (
-			!wp_verify_nonce(
-				sanitize_text_field( wp_unslash( isset( $_GET['_wpnonce'] ) ? $_GET['_wpnonce'] : null ) ),
-				'btnDuplicatePost'
+			!$postId || !wp_verify_nonce(
+				sanitize_text_field( wp_unslash( isset( $_GET['_wpnonce'] ) ? $_GET['_wpnonce'] : '' ) ),
+				'btnDuplicatePost_' . $postId
 			)
 		) {
 			wp_die( esc_html__( 'Invalid request.', 'button-block' ) );
 		}
 
-		if ( !isset( $_GET['post'] ) || !current_user_can( 'edit_posts') ) {
+		if ( !current_user_can( 'edit_posts') ) {
 			wp_die( esc_html__( 'Permission denied.', 'button-block' ) );
 		}
 
-		$postId = absint( wp_unslash( $_GET['post'] ) );
 		$post = get_post( $postId );
 
-		if ( !$post ) {
+		// Only saved buttons can be duplicated here
+		if ( !$post || $this->post_type !== $post->post_type ) {
 			wp_die( esc_html__( 'Invalid post ID', 'button-block' ) );
 		}
 
@@ -246,7 +249,7 @@ class CPT{
 			/* translators: %s: Title of the post being duplicated. */
 			'post_title' => sprintf( __( '%s (copy)', 'button-block' ), $post->post_title ),
 			'post_content' => $post->post_content,
-			'post_status' => $post->post_status,
+			'post_status' => 'draft', // the copy is reviewed before it is published
 			'post_type' => $post->post_type,
 		];
 

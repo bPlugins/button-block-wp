@@ -17,11 +17,11 @@ $btnbAnimationType = isset( $btnbAttributes['animationType'] ) ? sanitize_text_f
 $btnbUrl = isset( $btnbAttributes['url'] ) ? esc_url_raw( $btnbAttributes['url'] ) : '';
 
 if( isset( $btnbIcon['class'] ) && !empty( $btnbIcon['class'] ) ){
-	wp_enqueue_style( 'font-awesome-7' );
+	wp_enqueue_style( 'btnb-font-awesome' );
 }
 if( !empty( $btnbAnimationType ) ){
-	wp_enqueue_script( 'aos' );
-	wp_enqueue_style( 'aos' );
+	wp_enqueue_script( 'btnb-aos' );
+	wp_enqueue_style( 'btnb-aos' );
 }
 
 $btnbAttributes['url'] = esc_url( $btnbUrl );
