@@ -1158,10 +1158,6 @@ msgid "Oblique"
 msgstr ""
 
 #: build/index.js:1
-msgid "Need more block like this? Checkout the bundle ➡ <a>bBlocks</a>"
-msgstr ""
-
-#: build/index.js:1
 msgid "Copied Successfully!"
 msgstr ""
 
@@ -1780,7 +1776,7 @@ msgid "Animations"
 msgstr ""
 
 #: build/index.js:1
-msgid "Popup"
+msgid "Popup (Pro)"
 msgstr ""
 
 #: build/index.js:1
@@ -1810,6 +1806,10 @@ msgid "Styling"
 msgstr ""
 
 #: build/index.js:1
+msgid "Shortcode"
+msgstr ""
+
+#: build/index.js:1
 msgid "Features"
 msgstr ""
 
@@ -1835,8 +1835,8 @@ msgstr ""
 #: build/index.js:1
 msgid ""
 "Use the block settings in the sidebar to style your button. You can choose "
-"layouts, customize alignment, add hover effects, set typography, adjust "
-"border-radius, background, and text colors."
+"the button type (Flat or 3D) and size, customize alignment, add hover "
+"effects, set typography, adjust border-radius, background, and text colors."
 msgstr ""
 
 #: build/index.js:1

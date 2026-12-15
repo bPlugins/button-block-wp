@@ -80,11 +80,6 @@ https://youtube.com/watch?v=7AsT69P2bMk
 - Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
 
 
-### Check out the Parent Plugin of this plugin-
-
-[**B Blocks**](https://bblockswp.com) – A blocks collection and page building tool for Gutenberg.
-
-
 ### Check out our other WordPress Plugins-
 
 [**Html5 Video Player**](https://bplugins.com/products/html5-video-player/) – Display videos as single and playlist in multiple skins.
@@ -147,21 +142,19 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 2. Icons
 3. Tooltips
 4. Customized
-5. Popup- Image
-6. Popup- Audio
-7. Popup- Video
-8. Popup- Content
-9. Popup- Document
-10. Popup- IFrame
+5. Popup- Image (Pro)
+6. Popup- Audio (Pro)
+7. Popup- Video (Pro)
+8. Popup- Content (Pro)
+9. Popup- Document (Pro)
+10. Popup- IFrame (Pro)
 
 
 == Changelog ==
 
-= 1.3.0 - 14 Dec 2026 =
-* **Improvement:** Admin dashboard, menu and notice updates.
-* **Improvement:** Fix minor issues.
+= 1.3.0 - 15 Dec 2026 =
 * **New:** "Load Google Fonts" setting, off by default. Nothing is loaded from Google until an administrator turns it on.
-* **Improvement:** All settings are kept in one option (btnbOptions); the older options move over once and are deleted.
+* **Improvement:** All settings are kept in one option (btnbOptions); the older options move over once and stay in place, so going back to an earlier version keeps your settings.
 * **Improvement:** "Hide Button Block from the admin menu" moved from Settings > General to the plugin's Settings page.
 * **Improvement:** Uninstall deletes data only when "Delete data on uninstall" is on, keeps it while Button Block Pro is installed, and never removes Pro's email leads.
 * **Improvement:** The dashboard uses bundled images and plan data, and opens demos and the video in a new tab, so it loads nothing from other sites.
@@ -169,13 +162,23 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Improvement:** Saved buttons accept any block, and the Button Block menu no longer takes a core menu position.
 * **Improvement:** Button Block list styles load only on Button Block screens, and asset versions no longer change on every page load.
 * **Improvement:** The block editor no longer carries Pro-only styles and code.
-* **Improvement:** Font Awesome updated to 7.3.1.
+* **Improvement:** Font Awesome updated to 7.3.1, and AOS to 2.3.4, its latest stable release (was 3.0.0-beta.6).
 * **Security:** The [btn_block] shortcode shows only a saved button's Button block.
 * **Security:** Custom CSS is kept only for authors who may post unfiltered HTML, and style values can't load outside files.
 * **Security:** A button protected with Button Block Pro keeps its link out of the page.
 * **Improvement:** Removed the Black Friday sale page, banner and plugin-row link.
-* **Fix:** The release zip includes uninstall.php and the source code (src).
-* **Fix:** Readme: External services and Source code sections, Tested up to 7.2.
+* **Fix:** The release zip includes uninstall.php.
+* **Security:** The "Help & Demos" link on the Plugins screen is escaped.
+* **Security:** Duplicate copies only saved buttons, always as a draft, and its link works only for that button.
+* **Improvement:** The plugin's script and style names carry its own prefix (btnb-aos, btnb-font-awesome), so another plugin's copy of AOS or Font Awesome cannot replace them.
+* **Improvement:** The Dashicons font rule applies only inside the button, so other icons on the page are left alone.
+* **Fix:** The Welcome screen, demos, screenshots and block search keywords no longer show Popup as a free feature.
+* **Improvement:** Removed the B Blocks promotion from the editor sidebar and the readme.
+* **Fix:** Readme: External services, Source code and Third-Party Libraries sections, Tested up to 7.2.
+
+= 1.2.10 - 02 Dec 2026 =
+* **Improvement:** Admin dashboard, menu and notice updates.
+* **Improvement:** Fix minor issues.
 
 = 1.2.9 - 17 Nov 2026 =
 * **Improvement:** Fix minor issues.
@@ -322,9 +325,9 @@ The plugin's dashboard links to a tutorial video on YouTube. Nothing is embedded
 
 == Source code ==
 
-The compiled JavaScript and CSS in `build/` are made from the human-readable source in `src/`, which is included in the plugin.
+The compiled JavaScript and CSS in `build/` are made from the human-readable source in `src/`. The source is not in the plugin zip; it is in the public repository.
 
-* **Repository:** https://github.com/bPlugins/button-block-wp (each release is tagged with its version number)
+* **Repository:** https://github.com/bPlugins/button-block-wp (releases from 1.3.0 on are tagged with their version number)
 * **Shared library:** https://github.com/bPlugins/bpl-tools (tag v3.0.0), placed next to the plugin folder as `bpl-tools`
 * **Build:** `npm install`, then `npm run build`, run in the plugin folder.
 
@@ -339,13 +342,13 @@ This plugin bundles the following third-party JavaScript/PHP/CSS libraries.
 * **License:** MIT (for code), SIL OFL 1.1 (for fonts), CC BY 4.0 (for icons)
 * **Purpose:** Provides vector icons library for styling buttons. Loaded from the plugin's own files.
 
-= AOS (Animate on Scroll) 3.0.0-beta.6 =
+= AOS (Animate on Scroll) 2.3.4 =
 * **Source:** https://michalsnik.github.io/aos/
 * **GitHub:** https://github.com/michalsnik/aos
 * **License:** MIT – https://github.com/michalsnik/aos/blob/master/LICENSE
-* **Purpose:** Provides scroll-driven entry animations for button block elements.
+* **Purpose:** Provides scroll-driven entry animations for button block elements. 2.3.4 is the latest stable release; the 3.0 line is still a beta. Loaded from the plugin's own files.
 
-= Freemius Lite SDK =
+= Freemius Lite SDK 2.3.2 =
 * **Source:** [https://bplugins.com/](https://bplugins.com/)
 * **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
 * **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
@@ -355,3 +358,18 @@ This plugin bundles the following third-party JavaScript/PHP/CSS libraries.
 * **Source / GitHub:** https://github.com/bPlugins/bpl-tools
 * **License:** GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * **Purpose:** Shared library providing the admin dashboard components and common block editor controls. The outside services it can use are listed under External services.
+
+= Bootstrap Icons and Lucide icons =
+* **GitHub:** https://github.com/twbs/icons and https://github.com/lucide-icons/lucide
+* **License:** MIT (Bootstrap Icons) and ISC (Lucide)
+* **Purpose:** SVG icons in the block's icon picker, bundled through bpl-tools (`build/bpl-icons-*.js`).
+
+= React Router 7.18.7 =
+* **GitHub:** https://github.com/remix-run/react-router
+* **License:** MIT
+* **Purpose:** Page navigation in the plugin's admin dashboard (bundled in `build/admin/dashboard.js`).
+
+= Immer 11.2.14 =
+* **GitHub:** https://github.com/immerjs/immer
+* **License:** MIT
+* **Purpose:** Updates block settings in the editor (bundled in `build/index.js`).

@@ -53,7 +53,7 @@ export const dashboardInfo = (info) => {
 }
 
 export const welcomeInfo = (adminUrl) => ({
-	keywords: [__('Button', 'button-block'), __('Styling', 'button-block'), __('Animation', 'button-block'), __('Popup', 'button-block')],
+	keywords: [__('Button', 'button-block'), __('Styling', 'button-block'), __('Animation', 'button-block'), __('Shortcode', 'button-block')],
 	keywordsLabel: __('Features', 'button-block'),
 	gettingStarted: {
 		tabs: [
@@ -71,7 +71,7 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 2,
 						title: __('Customize Style', 'button-block'),
-						body: __('Use the block settings in the sidebar to style your button. You can choose layouts, customize alignment, add hover effects, set typography, adjust border-radius, background, and text colors.', 'button-block')
+						body: __('Use the block settings in the sidebar to style your button. You can choose the button type (Flat or 3D) and size, customize alignment, add hover effects, set typography, adjust border-radius, background, and text colors.', 'button-block')
 					},
 					{
 						num: 3,
@@ -162,6 +162,19 @@ export const welcomeInfo = (adminUrl) => ({
 		]
 	},
 	changelogs: [
+		{
+			version: '1.3.0 - 15 Dec 2026',
+			type: 'update',
+			list: [
+				'<strong>New:</strong> "Load Google Fonts" setting, off by default.',
+				'<strong>Improvement:</strong> All settings are kept in one option, and "Hide Button Block from the admin menu" moved to the Settings page.',
+				'<strong>Improvement:</strong> "Delete data on uninstall" is off by default and asks you to confirm.',
+				'<strong>Improvement:</strong> The free plugin stays idle while Button Block Pro is active.',
+				'<strong>Improvement:</strong> AOS updated to 2.3.4 and Font Awesome to 7.3.1.',
+				'<strong>Security:</strong> Shortcode, custom CSS, protected links and the Duplicate action hardened.',
+				'<strong>Improvement:</strong> Removed the Black Friday sale page and banner.'
+			]
+		},
 		{
 			version: '1.2.10 - 02 Dec 2026',
 			type: 'update',
@@ -316,7 +329,7 @@ export const demoInfo = {
 			url: 'https://bblockswp.com/demo/button-block-animations'
 		},
 		{
-			title: __('Popup', 'button-block'),
+			title: __('Popup (Pro)', 'button-block'),
 			icon: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path d='M432 64H208c-8.8 0-16 7.2-16 16V96H128V80c0-44.2 35.8-80 80-80H432c44.2 0 80 35.8 80 80V304c0 44.2-35.8 80-80 80H416V320h16c8.8 0 16-7.2 16-16V80c0-8.8-7.2-16-16-16zM0 192c0-35.3 28.7-64 64-64H320c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V192zm64 32c0 17.7 14.3 32 32 32H288c17.7 0 32-14.3 32-32s-14.3-32-32-32H96c-17.7 0-32 14.3-32 32z'/></svg>`,
 			type: 'iframe',
 			url: 'https://bblockswp.com/demo/button-block-popup'

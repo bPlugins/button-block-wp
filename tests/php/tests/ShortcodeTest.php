@@ -63,7 +63,7 @@ class ShortcodeTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * "Duplicate" needs its nonce and a user who may edit posts.
+	 * "Duplicate" needs its nonce (tied to the button) and a user who may edit posts.
 	 */
 	public function test_duplicate_needs_nonce_and_capability() {
 		$id = $this->button();
@@ -78,7 +78,7 @@ class ShortcodeTest extends WP_UnitTestCase {
 			$this->assertStringContainsString( 'Invalid request', $e->getMessage() );
 		}
 
-		$_GET['_wpnonce'] = wp_create_nonce( 'btnDuplicatePost' );
+		$_GET['_wpnonce'] = wp_create_nonce( 'btnDuplicatePost_' . $id );
 		try {
 			do_action( 'admin_action_btnDuplicatePost' );
 			$this->fail( 'A subscriber must not duplicate posts' );

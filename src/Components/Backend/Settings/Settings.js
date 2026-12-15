@@ -5,7 +5,6 @@ import { PanelBody, PanelRow, RangeControl, SelectControl, TabPanel, TextControl
 // Import each control from its own file, never from the bpl-tools barrels: a barrel
 // drags every component (and its SCSS) into the free bundle, including Pro-only UI.
 import '../../../../../bpl-tools/Components/style.scss';
-import BBlocksAds from '../../../../../bpl-tools/Components/Utility/BBlocksAds';
 import BtnGroup from '../../../../../bpl-tools/Components/BtnGroup/BtnGroup';
 import ColorsControl from '../../../../../bpl-tools/Components/ColorsControl/ColorsControl';
 import HelpPanel from '../../../../../bpl-tools/Components/HelpPanel/HelpPanel';
@@ -30,8 +29,6 @@ const Settings = ({ attributes, setAttributes, currentPostId }) => {
 	return <>
 		<InspectorControls>
 			<div className='bPlInspectorInfo'>
-				<BBlocksAds />
-
 				{/* Only renders while editing a saved Button Block post */}
 				<FrontShortCode postType='button-block' shortCode={`[btn_block id=${currentPostId}]`} />
 			</div>
