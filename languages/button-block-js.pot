@@ -1788,6 +1788,10 @@ msgid "Best Value"
 msgstr ""
 
 #: build/index.js:1
+msgid "Start Now"
+msgstr ""
+
+#: build/index.js:1
 msgid ""
 "All shortcode buttons (button-block post type), unless Button Block Pro is "
 "still installed"
@@ -1795,10 +1799,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Plugin settings"
-msgstr ""
-
-#: build/index.js:1
-msgid "Start Now"
 msgstr ""
 
 #: build/index.js:1
