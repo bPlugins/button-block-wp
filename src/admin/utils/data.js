@@ -166,15 +166,28 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '1.3.0 - 19 Dec 2026',
 			type: 'update',
 			list: [
-				'<strong>New:</strong> "Load Google Fonts" setting, off by default.',
-				'<strong>Security:</strong> Shortcode, custom CSS, protected links, the Duplicate action and the "Help & Demos" link hardened.',
-				'<strong>Improvement:</strong> All settings are kept in one option, and "Hide Button Block from the admin menu" moved to the Settings page.',
-				'<strong>Improvement:</strong> "Delete data on uninstall" is off by default and asks you to confirm.',
-				'<strong>Improvement:</strong> The dashboard loads nothing from other sites.',
-				'<strong>Improvement:</strong> AOS updated to 2.3.4 and Font Awesome to 7.3.1, with the plugin\'s own script and style names.',
-				'<strong>Improvement:</strong> Removed the Black Friday sale page and banner, and the B Blocks promotion.',
-				'<strong>Fix:</strong> Button Block and Button Block Pro can stay active together; the free plugin pauses itself while Pro is active.',
-				'<strong>Fix:</strong> Popup is no longer shown as a free feature.'
+				'<strong>New:</strong> "Load Google Fonts" setting, off by default. Nothing is loaded from Google until an administrator turns it on.',
+				'<strong>Security:</strong> The [btn_block] shortcode shows only a saved button\'s Button block.',
+				'<strong>Security:</strong> Custom CSS is kept only for authors who may post unfiltered HTML, and style values can\'t load outside files.',
+				'<strong>Security:</strong> A button protected with Button Block Pro keeps its link out of the page.',
+				'<strong>Security:</strong> The "Help & Demos" link on the Plugins screen is escaped.',
+				'<strong>Security:</strong> Duplicate copies only saved buttons, always as a draft, and its link works only for that button.',
+				'<strong>Improvement:</strong> All settings are kept in one option (btnbOptions); the older options move over once and stay in place, so going back to an earlier version keeps your settings.',
+				'<strong>Improvement:</strong> "Hide Button Block from the admin menu" moved from Settings > General to the plugin\'s Settings page.',
+				'<strong>Improvement:</strong> "Delete data on uninstall" is off by default and asks you to type DELETE. Uninstall deletes data only when it is on, keeps it while Button Block Pro is installed, and never removes Pro\'s email leads.',
+				'<strong>Improvement:</strong> The dashboard uses bundled images and plan data, and opens demos and the video in a new tab, so it loads nothing from other sites.',
+				'<strong>Improvement:</strong> Saved buttons accept any block, and the Button Block menu no longer takes a core menu position.',
+				'<strong>Improvement:</strong> Button Block list styles load only on Button Block screens, and asset versions no longer change on every page load.',
+				'<strong>Improvement:</strong> The block editor no longer carries Pro-only styles and code.',
+				'<strong>Improvement:</strong> Font Awesome updated to 7.3.1, and AOS to 2.3.4, its latest stable release (was 3.0.0-beta.6).',
+				'<strong>Improvement:</strong> Removed the Black Friday sale page, banner and plugin-row link.',
+				'<strong>Improvement:</strong> The plugin\'s script and style names carry its own prefix (btnb-aos, btnb-font-awesome), so another plugin\'s copy of AOS or Font Awesome cannot replace them.',
+				'<strong>Improvement:</strong> The Dashicons font rule applies only inside the button, so other icons on the page are left alone.',
+				'<strong>Improvement:</strong> Removed the B Blocks promotion from the editor sidebar and the readme.',
+				'<strong>Fix:</strong> Button Block and Button Block Pro can stay active together: activating one no longer deactivates the other, and the free plugin pauses itself while Pro is active, in either load order.',
+				'<strong>Fix:</strong> The release zip includes uninstall.php.',
+				'<strong>Fix:</strong> The Welcome screen, demos, screenshots and block search keywords no longer show Popup as a free feature.',
+				'<strong>Fix:</strong> Readme: External services, Source code and Third-Party Libraries sections, Tested up to 7.2.'
 			]
 		},
 		{
@@ -196,62 +209,62 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '1.2.8 - 26 Oct 2026',
 			type: 'security',
 			list: [
-				'Security: Fixed a stored XSS where a Contributor could add a custom SVG icon that ran a script for anyone viewing the post (reported by Patchstack). Icons are now sanitized on the server and again in the browser.',
-				'Security: Every button setting, including the text, tooltip, uploaded icon, custom ID, custom CSS, and style values, is now validated on the server before it reaches the page.',
-				'Security: Button settings written into the page are now encoded, so saved HTML entities can no longer turn back into live markup in the browser.',
-				'Fix: The admin dashboard script no longer throws an error when the Freemius opt-in or license screen is shown in its place.',
-				'Fix: The icon picker, color, typography, and other shared editor controls could not be translated.',
-				'Update: The editor loads faster. The icon picker\'s icon sets now load the first time it is opened instead of with every editor page.'
+				'<strong>Security:</strong> Fixed a stored XSS where a Contributor could add a custom SVG icon that ran a script for anyone viewing the post (reported by Patchstack). Icons are now sanitized on the server and again in the browser.',
+				'<strong>Security:</strong> Every button setting, including the text, tooltip, uploaded icon, custom ID, custom CSS, and style values, is now validated on the server before it reaches the page.',
+				'<strong>Security:</strong> Button settings written into the page are now encoded, so saved HTML entities can no longer turn back into live markup in the browser.',
+				'<strong>Fix:</strong> The admin dashboard script no longer throws an error when the Freemius opt-in or license screen is shown in its place.',
+				'<strong>Fix:</strong> The icon picker, color, typography, and other shared editor controls could not be translated.',
+				'<strong>Update:</strong> The editor loads faster. The icon picker\'s icon sets now load the first time it is opened instead of with every editor page.'
 			]
 		},
 		{
 			version: '1.2.7 - 30 Sep 2026',
 			type: 'fix',
 			list: [
-				'Fix: The "Hide Button Block from admin Menu" setting, some editor controls, and the admin dashboard could not be translated.',
-				'Fix: A duplicated button is now titled "Title (copy)", with a space, and the suffix can be translated.',
-				'Fix: An error on the Duplicate link now shows a regular WordPress error page instead of raw code.'
+				'<strong>Fix:</strong> The "Hide Button Block from admin Menu" setting, some editor controls, and the admin dashboard could not be translated.',
+				'<strong>Fix:</strong> A duplicated button is now titled "Title (copy)", with a space, and the suffix can be translated.',
+				'<strong>Fix:</strong> An error on the Duplicate link now shows a regular WordPress error page instead of raw code.'
 			]
 		},
 		{
 			version: '1.2.6 - 08 Sep 2026',
 			type: 'fix',
 			list: [
-				'Fix: Open in new tab opened two tabs instead of one.',
-				'Fix: Download button opened an extra blank tab alongside the download.',
-				'Fix: Editor panel strings could not be translated.',
-				'Update: The shortcode is now shown in the block sidebar while editing a saved button.',
-				'Update: A button without a link is now a real button element, so it works with the keyboard and screen readers.'
+				'<strong>Fix:</strong> Open in new tab opened two tabs instead of one.',
+				'<strong>Fix:</strong> Download button opened an extra blank tab alongside the download.',
+				'<strong>Fix:</strong> Editor panel strings could not be translated.',
+				'<strong>Update:</strong> The shortcode is now shown in the block sidebar while editing a saved button.',
+				'<strong>Update:</strong> A button without a link is now a real button element, so it works with the keyboard and screen readers.'
 			]
 		},
 		{
 			version: '1.2.5 - 10 Jun 2026',
 			type: 'update',
 			list: [
-				'Update: SDK',
-				'Update: Performance Improvement'
+				'<strong>Update:</strong> SDK',
+				'<strong>Update:</strong> Performance Improvement'
 			]
 		},
 		{
 			version: '1.2.4 - 04 Mar 2026',
 			type: 'update',
 			list: [
-				'Update: Admin Dashboard - Improved UI with better navigation and clearer feature organization.'
+				'<strong>Update:</strong> Admin Dashboard - Improved UI with better navigation and clearer feature organization.'
 			]
 		},
 		{
 			version: '1.2.3 - 25 Nov 2025',
 			type: 'update',
 			list: [
-				'Extend Icons library.',
-				'Only load libraries when needed.'
+				'<strong>Update:</strong> Extend Icons library.',
+				'<strong>Update:</strong> Only load libraries when needed.'
 			]
 		},
 		{
 			version: '1.2.2 - 21 Jul 2025',
 			type: 'fix',
 			list: [
-				'Fix popup issue.'
+				'<strong>Fix:</strong> Popup issue.'
 			]
 		},
 		{
@@ -274,6 +287,116 @@ export const welcomeInfo = (adminUrl) => ({
 			type: 'update',
 			list: [
 				'Text sanitize.'
+			]
+		},
+		{
+			version: '1.1.8 - 27 Jan 2025',
+			type: 'update',
+			list: [
+				'Update SDK.'
+			]
+		},
+		{
+			version: '1.1.7 - 25 Jan 2025',
+			type: 'update',
+			list: [
+				'Fix security issue for button text.'
+			]
+		},
+		{
+			version: '1.1.6 - 16 Dec 2024',
+			type: 'update',
+			list: [
+				'Fix security issue for duplicate post.'
+			]
+		},
+		{
+			version: '1.1.1 - 3 Feb 2024',
+			type: 'update',
+			list: [
+				'Fix activation issue.'
+			]
+		},
+		{
+			version: '1.1.0 - 22 Jan 2024',
+			type: 'update',
+			list: [
+				'General improvements and optimizations.'
+			]
+		},
+		{
+			version: '1.0.9 - 21 Dec 2023',
+			type: 'update',
+			list: [
+				'Update SDK'
+			]
+		},
+		{
+			version: '1.0.8 - 23 Sep 2023',
+			type: 'update',
+			list: [
+				'Update download option notice.'
+			]
+		},
+		{
+			version: '1.0.7 - 20 Sep 2023',
+			type: 'update',
+			list: [
+				'Update SDK and Premium Handling'
+			]
+		},
+		{
+			version: '1.0.6 - 17 Sep 2023',
+			type: 'update',
+			list: [
+				'Open the popup by clicking on the button.',
+				'Add rel, and referrer policy attributes.',
+				'Download file name feature',
+				'Icon and Tooltip Position',
+				'Hide on Devices'
+			]
+		},
+		{
+			version: '1.0.5',
+			type: 'update',
+			list: [
+				'Add option for ID and CSS',
+				'Not load scripts if block is not used.'
+			]
+		},
+		{
+			version: '1.0.4',
+			type: 'update',
+			list: [
+				'Fix editor script load in frontend'
+			]
+		},
+		{
+			version: '1.0.3',
+			type: 'update',
+			list: [
+				'Reduce asset load'
+			]
+		},
+		{
+			version: '1.0.2',
+			type: 'update',
+			list: [
+				'Upload custom icon feature'
+			]
+		},
+		{
+			version: '1.0.1',
+			type: 'update',
+			list: [
+				'Add translate feature.'
+			]
+		},
+		{
+			version: '1.0.0',
+			type: 'update',
+			list: [
+				'Initial Release.'
 			]
 		}
 	],
