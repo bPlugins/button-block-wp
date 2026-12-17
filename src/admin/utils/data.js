@@ -163,7 +163,7 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '1.3.0 - 15 Dec 2026',
+			version: '1.3.0 - 19 Dec 2026',
 			type: 'update',
 			list: [
 				'<strong>New:</strong> "Load Google Fonts" setting, off by default.',
