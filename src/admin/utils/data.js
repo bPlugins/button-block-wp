@@ -167,12 +167,14 @@ export const welcomeInfo = (adminUrl) => ({
 			type: 'update',
 			list: [
 				'<strong>New:</strong> "Load Google Fonts" setting, off by default.',
+				'<strong>Security:</strong> Shortcode, custom CSS, protected links, the Duplicate action and the "Help & Demos" link hardened.',
 				'<strong>Improvement:</strong> All settings are kept in one option, and "Hide Button Block from the admin menu" moved to the Settings page.',
 				'<strong>Improvement:</strong> "Delete data on uninstall" is off by default and asks you to confirm.',
-				'<strong>Improvement:</strong> The free plugin stays idle while Button Block Pro is active.',
-				'<strong>Improvement:</strong> AOS updated to 2.3.4 and Font Awesome to 7.3.1.',
-				'<strong>Security:</strong> Shortcode, custom CSS, protected links and the Duplicate action hardened.',
-				'<strong>Improvement:</strong> Removed the Black Friday sale page and banner.'
+				'<strong>Improvement:</strong> The dashboard loads nothing from other sites.',
+				'<strong>Improvement:</strong> AOS updated to 2.3.4 and Font Awesome to 7.3.1, with the plugin\'s own script and style names.',
+				'<strong>Improvement:</strong> Removed the Black Friday sale page and banner, and the B Blocks promotion.',
+				'<strong>Fix:</strong> Button Block and Button Block Pro can stay active together; the free plugin pauses itself while Pro is active.',
+				'<strong>Fix:</strong> Popup is no longer shown as a free feature.'
 			]
 		},
 		{
