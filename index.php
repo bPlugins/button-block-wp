@@ -37,18 +37,7 @@ $btnb_pro_is_active = static function () {
 	return false;
 };
 
-if ( function_exists( 'btnb_fs' ) || $btnb_pro_is_active() ) {
-	add_action( 'admin_notices', static function () {
-		global $pagenow;
-		if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) ) {
-			return;
-		}
-		printf(
-			'<div class="notice notice-info"><p>%s</p></div>',
-			esc_html__( 'Button Block Pro is active, so the free Button Block plugin is paused. Pro includes everything it does, so you can deactivate the free plugin.', 'button-block' )
-		);
-	} );
-}else{
+if ( ! function_exists( 'btnb_fs' ) && ! $btnb_pro_is_active() ) {
 	define( 'BTNB_VERSION', '1.3.0' );
 	define( 'BTNB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'BTNB_DIR_PATH', plugin_dir_path( __FILE__ ) );
