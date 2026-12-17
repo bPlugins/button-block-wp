@@ -152,7 +152,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 1.3.0 - 15 Dec 2026 =
+= 1.3.0 - 19 Dec 2026 =
 * **New:** "Load Google Fonts" setting, off by default. Nothing is loaded from Google until an administrator turns it on.
 * **Improvement:** All settings are kept in one option (btnbOptions); the older options move over once and stay in place, so going back to an earlier version keeps your settings.
 * **Improvement:** "Hide Button Block from the admin menu" moved from Settings > General to the plugin's Settings page.
