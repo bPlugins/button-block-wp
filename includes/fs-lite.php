@@ -31,6 +31,12 @@ if ( ! function_exists( 'btnb_fs' ) ) {
 					] : null
 				]
 			] );
+
+			// When another plugin has loaded the full Freemius SDK, Freemius Lite hands over to it, and
+			// the full SDK would deactivate this plugin when Button Block Pro is activated. Both stay active.
+			if ( method_exists( $btnb_fs, 'add_filter' ) ) {
+				$btnb_fs->add_filter( 'deactivate_on_activation', '__return_false' );
+			}
 		}
 
 		return $btnb_fs;
