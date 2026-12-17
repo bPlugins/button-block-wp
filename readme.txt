@@ -154,27 +154,16 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 1.3.0 - 19 Dec 2026 =
 * **New:** "Load Google Fonts" setting, off by default. Nothing is loaded from Google until an administrator turns it on.
-* **Security:** The [btn_block] shortcode shows only a saved button's Button block.
-* **Security:** Custom CSS is kept only for authors who may post unfiltered HTML, and style values can't load outside files.
-* **Security:** A button protected with Button Block Pro keeps its link out of the page.
-* **Security:** The "Help & Demos" link on the Plugins screen is escaped.
-* **Security:** Duplicate copies only saved buttons, always as a draft, and its link works only for that button.
-* **Improvement:** All settings are kept in one option (btnbOptions); the older options move over once and stay in place, so going back to an earlier version keeps your settings.
-* **Improvement:** "Hide Button Block from the admin menu" moved from Settings > General to the plugin's Settings page.
-* **Improvement:** "Delete data on uninstall" is off by default and asks you to type DELETE. Uninstall deletes data only when it is on, keeps it while Button Block Pro is installed, and never removes Pro's email leads.
-* **Improvement:** The dashboard uses bundled images and plan data, and opens demos and the video in a new tab, so it loads nothing from other sites.
-* **Improvement:** Saved buttons accept any block, and the Button Block menu no longer takes a core menu position.
-* **Improvement:** Button Block list styles load only on Button Block screens, and asset versions no longer change on every page load.
-* **Improvement:** The block editor no longer carries Pro-only styles and code.
-* **Improvement:** Font Awesome updated to 7.3.1, and AOS to 2.3.4, its latest stable release (was 3.0.0-beta.6).
-* **Improvement:** Removed the Black Friday sale page, banner and plugin-row link.
-* **Improvement:** The plugin's script and style names carry its own prefix (btnb-aos, btnb-font-awesome), so another plugin's copy of AOS or Font Awesome cannot replace them.
-* **Improvement:** The Dashicons font rule applies only inside the button, so other icons on the page are left alone.
-* **Improvement:** Removed the B Blocks promotion from the editor sidebar and the readme.
-* **Fix:** Button Block and Button Block Pro can stay active together: activating one no longer deactivates the other, and the free plugin pauses itself while Pro is active, in either load order.
-* **Fix:** The release zip includes uninstall.php.
-* **Fix:** The Welcome screen, demos, screenshots and block search keywords no longer show Popup as a free feature.
-* **Fix:** Readme: External services, Source code and Third-Party Libraries sections, Tested up to 7.2.
+* **Security:** Hardened the [btn_block] shortcode, custom CSS, style values, protected links, the Duplicate action and the "Help & Demos" link.
+* **Improvement:** All settings live in one option (btnbOptions), and "Hide Button Block from the admin menu" moved to the plugin's Settings page.
+* **Improvement:** "Delete data on uninstall" is off by default, asks you to type DELETE, and keeps your data while Button Block Pro is installed.
+* **Improvement:** The dashboard uses bundled images and plan data, so it loads nothing from other sites.
+* **Improvement:** Font Awesome updated to 7.3.1 and AOS to 2.3.4, loaded under the plugin's own script and style names.
+* **Improvement:** Styles and scripts load only where they are needed, the Dashicons rule applies only inside the button, and the block editor no longer carries Pro-only code.
+* **Improvement:** Removed the Black Friday sale page and banner, and the B Blocks promotion.
+* **Fix:** Button Block and Button Block Pro can stay active together; the free plugin pauses itself while Pro is active.
+* **Fix:** Popup is no longer shown as a free feature.
+* **Fix:** The release zip includes uninstall.php, and the readme lists external services, source code and third-party libraries.
 
 = 1.2.10 - 02 Dec 2026 =
 * **Improvement:** Admin dashboard, menu and notice updates.
