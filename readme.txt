@@ -171,7 +171,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Improvement:** The plugin's script and style names carry its own prefix (btnb-aos, btnb-font-awesome), so another plugin's copy of AOS or Font Awesome cannot replace them.
 * **Improvement:** The Dashicons font rule applies only inside the button, so other icons on the page are left alone.
 * **Improvement:** Removed the B Blocks promotion from the editor sidebar and the readme.
-* **Fix:** Button Block and Button Block Pro can stay active together: activating one no longer deactivates the other, and the free plugin pauses itself while Pro is active, in either load order, and says so on the Plugins screen.
+* **Fix:** Button Block and Button Block Pro can stay active together: activating one no longer deactivates the other, and the free plugin pauses itself while Pro is active, in either load order.
 * **Fix:** The release zip includes uninstall.php.
 * **Fix:** The Welcome screen, demos, screenshots and block search keywords no longer show Popup as a free feature.
 * **Fix:** Readme: External services, Source code and Third-Party Libraries sections, Tested up to 7.2.
