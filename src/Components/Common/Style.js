@@ -1,4 +1,3 @@
-import { sanitizeHTML } from '../../../../bpl-tools/utils/common';
 import { primaryColor, secondaryColor } from '../../../../bpl-tools/utils/data';
 import { getBorderCSS, getColorsCSS, getMultiShadowCSS, getSpaceCSS, getTypoCSS } from '../../../../bpl-tools/utils/getCSS';
 
@@ -22,7 +21,8 @@ const Style = ({ attributes, id }) => {
 
 	return <>
 		<style dangerouslySetInnerHTML={{
-			__html: sanitizeHTML(`
+			// CSS, not HTML: only "<" is removed, so it can't close the tag, and child selectors (>) and & keep working
+			__html: `
 			${getTypoCSS('', typography)?.googleFontLink}
 			${getTypoCSS(btnSl, typography)?.styles}
 
@@ -64,7 +64,7 @@ const Style = ({ attributes, id }) => {
 				${getColorsCSS(hovColors) || `color: #fff; background-color: ${secondaryColor};`}
 			}
 			${sanitizeCSS(addCSS)}
-			`).replace(/\s+/g, ' ')
+			`.replace(/</g, '').replace(/\s+/g, ' ')
 		}} />
 	</>;
 }

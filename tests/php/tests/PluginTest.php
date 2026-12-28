@@ -27,7 +27,7 @@ class PluginTest extends WP_UnitTestCase {
 		$this->assertTrue( defined( 'BTNB_DIR_URL' ) );
 		$this->assertTrue( defined( 'BTNB_DIR_PATH' ) );
 		$this->assertSame( 'btnbOptions', BTNB\Options::OPTION, 'Every setting is in one option' );
-		$this->assertFalse( BTNB_HAS_PRO, 'The free plugin never claims Pro' );
+		$this->assertFalse( defined( 'BTNB_HAS_PRO' ), 'The free plugin never claims Pro' );
 		$this->assertFileExists( BTNB_DIR_PATH . 'build/block.json' );
 		$this->assertFileExists( BTNB_DIR_PATH . 'build/render.php' );
 		$this->assertTrue( class_exists( 'BTNBPlugin' ) );

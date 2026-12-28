@@ -54,9 +54,7 @@ const Edit = props => {
 		</div>
 	</>;
 };
-export default withSelect((select) => {
-	const { getCurrentPostId } = select('core/editor');
-	return {
-		currentPostId: getCurrentPostId()
-	}
-})(Edit);
+// The Widgets screen and the Customizer don't load the post editor's store, so there is no post there
+export default withSelect((select) => ({
+	currentPostId: select('core/editor')?.getCurrentPostId?.() || 0
+}))(Edit);

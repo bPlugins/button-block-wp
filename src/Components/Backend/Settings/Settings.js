@@ -16,7 +16,7 @@ import ShadowControl from '../../../../../bpl-tools/Components/ShadowControl/Sha
 import Typography from '../../../../../bpl-tools/Components/Typography/Typography';
 import BorderControl from '../../../../../bpl-tools/Components/Deprecated/BorderControl/BorderControl';
 import SpaceControl from '../../../../../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl';
-import FrontShortCode from '../../../../../bpl-tools/ProControls/FrontShortCode/FrontShortCode';
+import FrontShortCode from '../../../../../bpl-tools/Components/FrontShortCode/FrontShortCode';
 import { tabController } from '../../../../../bpl-tools/utils/functions';
 import { primaryColor, secondaryColor } from '../../../../../bpl-tools/utils/data';
 
@@ -30,7 +30,8 @@ const Settings = ({ attributes, setAttributes, currentPostId }) => {
 		<InspectorControls>
 			<div className='bPlInspectorInfo'>
 				{/* Only renders while editing a saved Button Block post */}
-				<FrontShortCode postType='button-block' shortCode={`[btn_block id=${currentPostId}]`} />
+				{/* Only in the post editor: FrontShortCode reads the post editor's store, which the Widgets screen doesn't load */}
+				{!!currentPostId && <FrontShortCode postType='button-block' shortCode={`[btn_block id=${currentPostId}]`} />}
 			</div>
 
 			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={tabs} onSelect={tabController}>{tab => <>
@@ -44,14 +45,14 @@ const Settings = ({ attributes, setAttributes, currentPostId }) => {
 							<TextControl value={text} onChange={val => setAttributes({ text: val })} />
 						</PanelRow>
 
-						<SelectControl className='mt20' label={__('Action:', 'button-block')} labelPosition='left' value={actionType} onChange={val => setAttributes({ actionType: val })} options={actionTypes} />
+						<SelectControl className='bPlMT20' label={__('Action:', 'button-block')} labelPosition='left' value={actionType} onChange={val => setAttributes({ actionType: val })} options={actionTypes} />
 
 						<Label>{__('URL:', 'button-block')}</Label>
 						<TextControl value={url} onChange={val => setAttributes({ url: val })} />
 
-						<ToggleControl className='mt20' label={__('Open link in new tab', 'button-block')} checked={'_blank' === target} onChange={val => setAttributes({ target: val ? '_blank' : '_self' })} />
+						<ToggleControl className='bPlMT20' label={__('Open link in new tab', 'button-block')} checked={'_blank' === target} onChange={val => setAttributes({ target: val ? '_blank' : '_self' })} />
 
-						<ToggleControl className='mt20' label={__('Download Button', 'button-block')} checked={isDownload} onChange={val => setAttributes({ isDownload: val })} />
+						<ToggleControl className='bPlMT20' label={__('Download Button', 'button-block')} checked={isDownload} onChange={val => setAttributes({ isDownload: val })} />
 
 						{isDownload && <>
 							<small>{__('Make sure the URL/link is downloadable!', 'button-block')}</small>
@@ -69,8 +70,8 @@ const Settings = ({ attributes, setAttributes, currentPostId }) => {
 						<ToggleControl label={__('Upload Icon?', 'button-block')} checked={isUpIcon} onChange={val => setAttributes({ isUpIcon: val })} />
 
 						{isUpIcon ?
-							<InlineDetailMediaUpload className='mt10' value={upIcon} types={['image']} onChange={val => setAttributes({ upIcon: val })} placeholder={__('Enter Icon URL', 'button-block')} /> :
-							<IconLibrary className='mt10' label={__('Select Icon', 'button-block')} value={icon.svg} onChange={val => setAttributes({ icon: { svg: val } })} />}
+							<InlineDetailMediaUpload className='bPlMT10' value={upIcon} types={['image']} onChange={val => setAttributes({ upIcon: val })} placeholder={__('Enter Icon URL', 'button-block')} /> :
+							<IconLibrary className='bPlMT10' label={__('Select Icon', 'button-block')} value={icon.svg} onChange={val => setAttributes({ icon: { svg: val } })} />}
 
 						<Label>{__('Tooltip Text:', 'button-block')}</Label>
 						<TextControl value={tooltip} onChange={val => setAttributes({ tooltip: val })} />
@@ -106,7 +107,7 @@ const Settings = ({ attributes, setAttributes, currentPostId }) => {
 							}} options={buttonSizes} />
 						</PanelRow>
 
-						<PanelRow className='mt20'>
+						<PanelRow className='bPlMT20'>
 							<Label className=''>{__('Button Type:', 'button-block')}</Label>
 
 							<BtnGroup value={type} onChange={val => {
@@ -155,9 +156,9 @@ const Settings = ({ attributes, setAttributes, currentPostId }) => {
 
 						<ColorsControl label={__('Hover Colors:', 'button-block')} value={hovColors} onChange={val => setAttributes({ hovColors: val })} defaults={{ color: '#fff', bg: secondaryColor }} />
 
-						<SpaceControl className='mt20' label={__('Padding:', 'button-block')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '10px', horizontal: '20px' }} />
+						<SpaceControl className='bPlMT20' label={__('Padding:', 'button-block')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '10px', horizontal: '20px' }} />
 
-						<BorderControl className='mt20' value={border} onChange={val => setAttributes({ border: val })} defaults={{ radius: '5px' }} />
+						<BorderControl className='bPlMT20' value={border} onChange={val => setAttributes({ border: val })} defaults={{ radius: '5px' }} />
 
 						<ShadowControl label={__('Shadow:', 'button-block')} value={shadow?.shadow || shadow} onChange={val => setAttributes({ shadow: val })} />
 					</PanelBody>
