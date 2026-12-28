@@ -1,9 +1,3 @@
-// Dashicons inside the button only, so other plugins' and themes' icons are left alone
-.wp-block-btn-button .dashicons {
-	font-family: dashicons !important;
-}
-
-// Button
 .wp-block-btn-button {
 	* {
 		box-sizing: border-box;
@@ -147,7 +141,7 @@
 	}
 
 	/* KEYFRAMES */
-	@keyframes bntTooltipsVertical {
+	@keyframes btnbTooltipsVertical {
 		to {
 			opacity: 0.9;
 			transform: translate(-50%, 0);
@@ -159,6 +153,6 @@
 	[tooltip]:not([tooltip-pos]):hover::after,
 	[tooltip][tooltip-pos^='top']:hover::before,
 	[tooltip][tooltip-pos^='top']:hover::after {
-		animation: bntTooltipsVertical 300ms ease-out forwards;
+		animation: btnbTooltipsVertical 300ms ease-out forwards;
 	}
 }

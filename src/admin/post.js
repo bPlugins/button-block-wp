@@ -1,8 +1,8 @@
 import './post.scss';
 
-window.copyBPlAdminShortcode = id => {
-	var input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
-	var tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .tooltip');
+window.btnbCopyShortcode = id => {
+	var input = document.querySelector('#btnbAdminShortcode-' + id + ' input');
+	var tooltip = document.querySelector('#btnbAdminShortcode-' + id + ' .tooltip');
 	input.select();
 	input.setSelectionRange(0, 30);
 	document.execCommand('copy');

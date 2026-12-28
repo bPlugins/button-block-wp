@@ -163,6 +163,23 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
+			version: '1.3.1 - 29 Dec 2026',
+			type: 'security',
+			list: [
+				'<strong>Security:</strong> A button\'s settings now come only from the block itself, so an author can no longer add CSS or change a button\'s styles by typing its HTML by hand.',
+				'<strong>Security:</strong> A button saved with Pro no longer renders or prints its popup content, a saved button can\'t render inside itself, and the dashboard\'s settings are encoded so stored text can\'t break out of them.',
+				'<strong>Fix:</strong> The block no longer crashes on the Widgets screen or in the Customizer, and the Freemius "confirm your email" notice can be closed again.',
+				'<strong>Fix:</strong> Links with more than one query parameter (&) work again, a duplicated button keeps its backslashes, hiding the admin menu no longer blocks the saved buttons\' edit screens, and custom CSS in a saved button ([btn_block]) follows the permissions of the button\'s author, not the page\'s.',
+				'<strong>Fix:</strong> The readme marks the Pro controls in the screenshots and the Pro lines in older changelog entries.',
+				'<strong>Fix:</strong> Custom CSS keeps child selectors (>) and &, and a button saved in Pro with its icon on the right still shows the icon, and buttons no longer get a stray "align" class.',
+				'<strong>Improvement:</strong> Freemius Lite SDK updated to 2.3.5; deleting the plugin removes the opt-in data it stored, and the readme names api.freemius.com, used when another plugin\'s Freemius SDK handles the opt-in.',
+				'<strong>Improvement:</strong> Built with bpl-tools 3.2.1; the upgrade notes show an arrow instead of a crown, and the welcome page has a new illustration made for the plugin.',
+				'<strong>Improvement:</strong> Class names, the shortcode copy button and the tooltip animation use the plugin\'s own prefix; unused CSS and an unused source file are removed, and the editor no longer loads the wp-api scripts it doesn\'t use.',
+				'<strong>Improvement:</strong> The plugin builds from a plain clone with npm ci and the committed package-lock.json, and the readme lists the exact library versions it bundles.',
+				'<strong>Improvement:</strong> Empty en_US translation files, strings no shipped file uses and an unused icon image are no longer shipped.'
+			]
+		},
+		{
 			version: '1.3.0 - 19 Dec 2026',
 			type: 'update',
 			list: [
@@ -253,7 +270,7 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '1.2.2 - 21 Jul 2025',
 			type: 'fix',
 			list: [
-				'<strong>Fix:</strong> Popup issue.'
+				'<strong>Fix:</strong> Popup issue (Pro).'
 			]
 		},
 		{
@@ -338,11 +355,11 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '1.0.6 - 17 Sep 2023',
 			type: 'update',
 			list: [
-				'Open the popup by clicking on the button.',
-				'Add rel, and referrer policy attributes.',
-				'Download file name feature',
-				'Icon and Tooltip Position',
-				'Hide on Devices'
+				'Open the popup by clicking on the button (Pro).',
+				'Add rel, and referrer policy attributes (Pro).',
+				'Download file name feature (Pro)',
+				'Icon and Tooltip Position (Pro)',
+				'Hide on Devices (Pro)'
 			]
 		},
 		{

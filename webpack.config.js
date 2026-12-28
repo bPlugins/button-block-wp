@@ -1,3 +1,4 @@
+const path = require('path');
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
 
@@ -20,5 +21,10 @@ module.exports = {
 		...plugins,
 		new ESLintPlugin()
 	],
+	// bpl-tools sits next to the plugin and has no node_modules of its own after a plain clone: its imports (immer, react-router-dom, …) resolve from this plugin's node_modules
+	resolve: {
+		...defaultConfig.resolve,
+		modules: [path.resolve(__dirname, 'node_modules'), 'node_modules']
+	},
 	optimization: {}
 };
