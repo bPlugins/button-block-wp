@@ -26,14 +26,28 @@ class BlockTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Reads the data-attributes JSON printed with single quotes.
+	 * The settings render.php prints in a JSON script tag (class "btnbAttributes") inside the block.
+	 *
+	 * @param string $html HTML.
+	 * @return string The JSON as printed.
+	 */
+	private function settingsJson( $html ) {
+		$found = preg_match_all( '#<script\b[^>]*\bclass="btnbAttributes"[^>]*>(.*?)</script>#s', $html, $m );
+		$this->assertSame( 1, $found, 'The settings script is printed once' );
+		$this->assertStringContainsString( 'type="application/json"', $m[0][0] );
+		return $m[1][0];
+	}
+
+	/**
+	 * Reads the settings JSON.
 	 *
 	 * @param string $html HTML.
 	 * @return array
 	 */
 	private function dataAttributes( $html ) {
-		$this->assertSame( 1, preg_match( "/data-attributes='([^']*)'/", $html, $m ), 'data-attributes is printed' );
-		return json_decode( html_entity_decode( $m[1], ENT_QUOTES ), true );
+		$attributes = json_decode( $this->settingsJson( $html ), true );
+		$this->assertIsArray( $attributes, 'The settings are valid JSON' );
+		return $attributes;
 	}
 
 	/**
@@ -87,7 +101,7 @@ class BlockTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * A Contributor can save any attribute value. Nothing in the JSON can close the attribute or
+	 * A Contributor can save any attribute value. Nothing in the JSON can close the script tag or
 	 * open a tag, javascript: links are dropped, and markup in the text and icon is cleaned.
 	 */
 	public function test_attributes_are_sanitized_and_escaped() {
@@ -103,7 +117,9 @@ class BlockTest extends WP_UnitTestCase {
 			]
 		);
 
-		$this->assertStringNotContainsString( '<script', $html );
+		// The settings script is the only script tag, and its JSON holds no "<" that could close it or open a tag
+		$this->assertSame( 1, substr_count( $html, '<script' ), 'Only the settings script tag' );
+		$this->assertStringNotContainsString( '<', $this->settingsJson( $html ) );
 		$this->assertStringNotContainsString( '<img', $html );
 		$this->assertStringNotContainsString( 'javascript:', $html );
 

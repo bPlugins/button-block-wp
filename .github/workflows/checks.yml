@@ -298,10 +298,10 @@ jobs:
           echo "button post id: $BUTTON_ID, shortcode page id: $SC_PAGE_ID"
           curl -sfS -o /dev/null -w "front page: %{http_code}\n"  http://localhost:8888/
           curl -sfSL "http://localhost:8888/?page_id=$PAGE_ID" > page.html
-          grep -q 'wp-block-btn-button' page.html && grep -q "data-attributes='" page.html && echo "btn/button rendered on the page" \
+          grep -q 'wp-block-btn-button' page.html && grep -q 'class="btnbAttributes"' page.html && echo "btn/button rendered on the page with its settings script" \
             || { echo "::error::btn/button did not render on the smoke page"; exit 1; }
           curl -sfSL "http://localhost:8888/?page_id=$SC_PAGE_ID" > shortcode.html
-          grep -q 'wp-block-btn-button' shortcode.html && echo "[btn_block id=$BUTTON_ID] rendered the saved button" \
+          grep -q 'wp-block-btn-button' shortcode.html && grep -q 'class="btnbAttributes"' shortcode.html && echo "[btn_block id=$BUTTON_ID] rendered the saved button with its settings script" \
             || { echo "::error::the [btn_block] shortcode did not render the saved button"; exit 1; }
           # end of plugin-specific smoke steps
           curl -sfS -o /dev/null -w "REST index: %{http_code}\n"  "http://localhost:8888/?rest_route=/"
