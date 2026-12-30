@@ -38,6 +38,8 @@ Get multi-functional buttons. The Button Block plugin comes up with many useful 
 
 - **Hide Menu**: Hide Button block option from admin menu.
 
+- **Hide on Devices**: On WordPress 7.0 and later, hide the button on desktop, tablet or mobile with the Hide option WordPress gives every block.
+
 
 ### Premium Features of Button Block
 
@@ -52,8 +54,6 @@ Get multi-functional buttons. The Button Block plugin comes up with many useful 
 - **Icon Position**: Set the icon position to the left or right.
 
 - **Tooltip Position**: Choose a different position for the tooltip.
-
-- **Hide on Devices**: Hide on various devices (desktop, tablet, and mobile).
 
 - **Popup Content**: Show Image, Audio, Video, Block Content, Document(.pdf, .doc, .docx, .xls, .xlsx), and Iframe.
 
@@ -138,7 +138,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Screenshots ==
 
-1. Settings (the Popup tab, rel, referrer policy, download file name, icon and tooltip position and device visibility controls are Pro)
+1. Settings (the Popup tab, rel, referrer policy, download file name, icon and tooltip position and device toggles are Pro; WordPress 7.0 and later have a built-in Hide option for every block)
 2. Icons (an icon on the right side of the text is Pro)
 3. Tooltips (positions other than top are Pro)
 4. Customized
@@ -157,10 +157,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Security:** A button saved with Pro no longer renders or prints its popup content, a saved button can't render inside itself, and the dashboard's settings are encoded so stored text can't break out of them.
 * **Fix:** The block no longer crashes on the Widgets screen or in the Customizer, and the Freemius "confirm your email" notice can be closed again.
 * **Fix:** Links with more than one query parameter (&) work again, a duplicated button keeps its backslashes, hiding the admin menu no longer blocks the saved buttons' edit screens, and custom CSS in a saved button ([btn_block]) follows the permissions of the button's author, not the page's.
-* **Fix:** The readme marks the Pro controls in the screenshots and the Pro lines in older changelog entries.
+* **Fix:** The readme marks the Pro controls in the screenshots and the Pro lines in older changelog entries, and hiding the button by device is no longer sold as Pro, since WordPress 7.0 and later have it built in.
 * **Fix:** Custom CSS keeps child selectors (>) and &, and a button saved in Pro with its icon on the right still shows the icon, and buttons no longer get a stray "align" class.
 * **Improvement:** Freemius Lite SDK updated to 2.3.5; deleting the plugin removes the opt-in data it stored, and the readme names api.freemius.com, used when another plugin's Freemius SDK handles the opt-in.
-* **Improvement:** Built with bpl-tools 3.2.1; the upgrade notes show an arrow instead of a crown, and the welcome page has a new illustration made for the plugin.
+* **Improvement:** Built with bpl-tools 3.2.1, which cleans icons, text and colours more strictly; the upgrade notes show an arrow instead of a crown, and the welcome page has a new illustration made for the plugin.
 * **Improvement:** Class names, the shortcode copy button and the tooltip animation use the plugin's own prefix; unused CSS and an unused source file are removed, and the editor no longer loads the wp-api scripts it doesn't use.
 * **Improvement:** The plugin builds from a plain clone with npm ci and the committed package-lock.json, and the readme lists the exact library versions it bundles.
 * **Improvement:** Empty en_US translation files, strings no shipped file uses and an unused icon image are no longer shipped.

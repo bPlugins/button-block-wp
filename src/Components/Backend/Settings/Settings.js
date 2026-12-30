@@ -61,7 +61,7 @@ const Settings = ({ attributes, setAttributes, currentPostId }) => {
 						</>}
 
 						<Notice status='premium' isIcon={true}>
-							{__('Available in Pro: popup action, password, email and login protection, custom link relation, referrer policy, custom download file name, icon position, tooltip position and device visibility.', 'button-block')} <a href={pricingUrl} target='_blank' rel='noopener noreferrer'>{__('See Pro', 'button-block')}</a>
+							{__('Available in Pro: popup action, password, email and login protection, custom link relation, referrer policy, custom download file name, icon position and tooltip position.', 'button-block')} <a href={pricingUrl} target='_blank' rel='noopener noreferrer'>{__('See Pro', 'button-block')}</a>
 						</Notice>
 					</PanelBody>
 
